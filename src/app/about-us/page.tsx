@@ -24,7 +24,7 @@ const board = [
 
 
 const stats = [
-  { value: "40", label: "Total Members" },
+  { value: "39", label: "Total Members" },
 ];
 
 export default function AboutUsPage() {
