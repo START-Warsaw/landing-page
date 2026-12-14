@@ -1,4 +1,5 @@
 import Image from "next/image";
+import PageHero, { WIDE_IMAGE_SIZES } from "@/components/ui/PageHero";
 import kickoffWs from "../../../public/assets/images/kickoff-ws2627.jpg";
 import InternalEventsSection from "@/components/InternalEventsSection";
 import DepartmentsSection from "@/components/DepartmentsSection";
@@ -43,37 +44,28 @@ export default function AboutUsPage() {
     <>
       <main className="bg-navy text-white">
 
-        {/* Hero */}
-        <section className="overflow-hidden pt-14 sm:pt-20">
-          <div className="container-site grid items-end gap-10 lg:grid-cols-2 lg:gap-20">
-            <div className="pb-4 lg:pb-20">
-              <p className="eyebrow mb-5">Who we are</p>
-              <h1 className="h-page mb-6 sm:mb-8">
-                A community<br />built on<br />ambition.
-              </h1>
-              <p className="lead mb-8 max-w-xl">
-                A student-led community at the heart of Warsaw&apos;s startup scene, turning bold ideas into real ventures since 2026.
-              </p>
-              <div>
-                <div className="text-[clamp(44px,5vw,72px)] font-black leading-none text-white">
-                  39
-                </div>
-                <div className="eyebrow mt-2">Members</div>
-              </div>
+        <PageHero
+          eyebrow="Who we are"
+          title="A community built on ambition."
+          lead="A student-led community at the heart of Warsaw's startup scene, turning bold ideas into real ventures since 2026."
+          actions={
+            <div>
+              <div className="text-[clamp(44px,5vw,64px)] font-black leading-none text-white">39</div>
+              <div className="eyebrow mt-2">Active members</div>
             </div>
-            <div className="relative h-[300px] overflow-hidden rounded-2xl sm:h-[440px] lg:h-[640px] lg:rounded-b-none">
-              <Image
-                src={kickoffWs}
-                placeholder="blur"
-                alt="START Warsaw members at the winter semester kickoff"
-                fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                priority
-              />
-            </div>
-          </div>
-        </section>
+          }
+          media={
+            <Image
+              src={kickoffWs}
+              placeholder="blur"
+              alt="START Warsaw members at the winter semester kickoff"
+              fill
+              priority
+              className="object-cover"
+              sizes={WIDE_IMAGE_SIZES}
+            />
+          }
+        />
 
         {/* Mission and vision */}
         <section className="section bg-navy-dark">

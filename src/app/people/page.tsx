@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import PageHero, { WIDE_IMAGE_SIZES } from "@/components/ui/PageHero";
 import kickoffSs from "../../../public/assets/images/kickoff-ss26.jpg";
 import SectionHeader from "@/components/ui/SectionHeader";
 import PersonCard from "@/components/ui/PersonCard";
@@ -101,31 +102,22 @@ export default function PeoplePage() {
     <>
       <main className="bg-navy text-white">
 
-        {/* Hero */}
-        <section className="overflow-hidden pt-14 sm:pt-20">
-          <div className="container-site grid items-end gap-10 lg:grid-cols-2 lg:gap-20">
-            <div className="pb-4 lg:pb-20">
-              <p className="eyebrow mb-5">Our people</p>
-              <h1 className="h-page mb-6 sm:mb-8">
-                The faces<br />behind<br />START Warsaw.
-              </h1>
-              <p className="lead max-w-xl">
-                Meet the students, founders and operators who make START Warsaw happen, batch after batch.
-              </p>
-            </div>
-            <div className="relative h-[300px] overflow-hidden rounded-2xl sm:h-[440px] lg:h-[640px] lg:rounded-b-none">
-              <Image
-                src={kickoffSs}
-                placeholder="blur"
-                alt="START Warsaw members at a kickoff"
-                fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                priority
-              />
-            </div>
-          </div>
-        </section>
+        <PageHero
+          eyebrow="Our people"
+          title="The faces behind START Warsaw."
+          lead="Meet the students, founders and operators who make START Warsaw happen, batch after batch."
+          media={
+            <Image
+              src={kickoffSs}
+              placeholder="blur"
+              alt="START Warsaw members at a kickoff"
+              fill
+              priority
+              className="object-cover object-[50%_40%]"
+              sizes={WIDE_IMAGE_SIZES}
+            />
+          }
+        />
 
         {/* Community analytics */}
         <section className="section bg-navy-dark">

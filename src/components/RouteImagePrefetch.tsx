@@ -5,14 +5,15 @@ import { getImageProps, type StaticImageData } from "next/image";
 import kickoffWs from "../../public/assets/images/kickoff-ws2627.jpg";
 import kickoffSs from "../../public/assets/images/kickoff-ss26.jpg";
 import warsaw from "../../public/assets/images/warsaw-day.jpg";
+import { WIDE_IMAGE_SIZES } from "@/components/ui/PageHero";
 
 // The first photo of each main page. Keep `sizes` identical to the page's <Image> so the
 // browser picks the same candidate and the warmed cache entry is reused on navigation.
 const HERO_IMAGES: { src: StaticImageData; sizes: string }[] = [
   { src: kickoffWs, sizes: "100vw" }, // home, apply
-  { src: kickoffWs, sizes: "(max-width: 1024px) 100vw, 50vw" }, // about us
-  { src: kickoffSs, sizes: "(max-width: 1024px) 100vw, 50vw" }, // people
-  { src: warsaw, sizes: "(max-width: 1400px) 100vw, 1320px" }, // partners
+  { src: kickoffWs, sizes: WIDE_IMAGE_SIZES }, // about us
+  { src: kickoffSs, sizes: WIDE_IMAGE_SIZES }, // people
+  { src: warsaw, sizes: WIDE_IMAGE_SIZES }, // partners
 ];
 
 type NetworkInfo = { saveData?: boolean; effectiveType?: string };

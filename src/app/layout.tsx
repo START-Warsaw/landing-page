@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import RouteImagePrefetch from "@/components/RouteImagePrefetch";
+import HistoryFade from "@/components/HistoryFade";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.startwarsaw.org"),
@@ -30,6 +31,7 @@ export default function RootLayout({
         {children}
         <Footer />
         <RouteImagePrefetch />
+        <HistoryFade />
       </body>
     </html>
   );

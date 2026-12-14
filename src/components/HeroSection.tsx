@@ -17,6 +17,16 @@ const heroImages = [
 export default function HeroSection() {
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
+  // Only mount a slide's photo once it is about to be shown. Mounting all three at once made every
+  // navigation to the homepage wait for two extra full-width photos before the page could appear.
+  const [mounted, setMounted] = useState<Set<number>>(() => new Set([0]));
+
+  useEffect(() => {
+    const next = (current + 1) % heroImages.length;
+    if (mounted.has(next)) return;
+    const t = setTimeout(() => setMounted((m) => new Set(m).add(next)), 2500);
+    return () => clearTimeout(t);
+  }, [current, mounted]);
 
   useEffect(() => {
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -37,7 +47,9 @@ export default function HeroSection() {
           style={{ opacity: i === current ? 1 : 0 }}
           aria-hidden={i !== current}
         >
-          <Image src={img.src} alt={img.alt} fill className="object-cover" priority={i === 0} placeholder="blur" sizes="100vw" />
+          {mounted.has(i) && (
+            <Image src={img.src} alt={img.alt} fill className="object-cover" priority={i === 0} placeholder="blur" sizes="100vw" />
+          )}
         </div>
       ))}
 
@@ -69,6 +81,7 @@ export default function HeroSection() {
           <button
             key={img.alt}
             onClick={() => {
+              setMounted((m) => new Set(m).add(i));
               setCurrent(i);
               setPaused(true);
             }}

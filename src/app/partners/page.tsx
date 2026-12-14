@@ -1,4 +1,5 @@
 import Image from "next/image";
+import PageHero, { WIDE_IMAGE_SIZES } from "@/components/ui/PageHero";
 import warsaw from "../../../public/assets/images/warsaw-day.jpg";
 import type { Metadata } from "next";
 import SectionHeader from "@/components/ui/SectionHeader";
@@ -114,53 +115,42 @@ const CONTACT = "mailto:board@startwarsaw.org";
 export default function PartnersPage() {
   return (
     <main className="bg-navy">
-      {/* Hero: statement, then the city as a wide framed photo, then proof */}
-      <section className="pb-16 pt-14 sm:pb-20 sm:pt-20">
-        <div className="container-site">
-          <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
-            <div>
-              <p className="eyebrow mb-5">Partnerships</p>
-              <h1 className="h-page">Partner with<br />START Warsaw</h1>
+      <PageHero
+        eyebrow="Partnerships"
+        title="Partner with START Warsaw"
+        lead="Work with Warsaw's leading student entrepreneurship community and meet the founders, engineers and operators of the next generation."
+        actions={
+          <>
+            <a href={CONTACT} className="btn btn-primary">
+              Get in touch
+              <ArrowUpRight size={14} weight="bold" />
+            </a>
+            <a href="#formats" className="btn btn-ghost">
+              See formats
+            </a>
+          </>
+        }
+        media={
+          <Image
+            src={warsaw}
+            placeholder="blur"
+            alt="Warsaw city centre skyline by day"
+            fill
+            priority
+            className="object-cover object-[60%_50%]"
+            sizes={WIDE_IMAGE_SIZES}
+          />
+        }
+      >
+        <dl className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {proof.map((item) => (
+            <div key={item.label} className="card flex flex-col-reverse gap-2 p-5 sm:p-6">
+              <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/60">{item.label}</dt>
+              <dd className="text-[32px] font-black leading-none text-white sm:text-[40px]">{item.value}</dd>
             </div>
-            <div>
-              <p className="lead mb-8 max-w-md">
-                Work with Warsaw&apos;s leading student entrepreneurship community and meet the founders,
-                engineers and operators of the next generation.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <a href={CONTACT} className="btn btn-primary">
-                  Get in touch
-                  <ArrowUpRight size={14} weight="bold" />
-                </a>
-                <a href="#formats" className="btn btn-ghost">
-                  See formats
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="relative mt-10 aspect-[4/3] overflow-hidden rounded-2xl sm:mt-14 sm:aspect-[2/1] lg:aspect-[21/8]">
-            <Image
-              src={warsaw}
-              placeholder="blur"
-              alt="Warsaw city centre skyline by day"
-              fill
-              priority
-              className="object-cover object-[60%_50%]"
-              sizes="(max-width: 1400px) 100vw, 1320px"
-            />
-          </div>
-
-          <dl className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {proof.map((item) => (
-              <div key={item.label} className="card flex flex-col-reverse gap-2 p-5 sm:p-6">
-                <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/60">{item.label}</dt>
-                <dd className="text-[32px] font-black leading-none text-white sm:text-[40px]">{item.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+          ))}
+        </dl>
+      </PageHero>
 
       {/* Logos: a compact band, not a full section */}
       <section className="border-t border-white/5 bg-navy-dark py-10 sm:py-14">

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import SectionHeader from "@/components/ui/SectionHeader";
+import PageHero from "@/components/ui/PageHero";
 import EventsCarousel from "@/components/EventsCarousel";
 import { formatEventDate, splitEvents } from "@/data/events";
 
@@ -18,27 +19,17 @@ export default function EventsPage() {
     <div className="bg-navy">
       <main>
 
-      {/* Hero */}
-      <section className="pb-12 pt-14 sm:pb-16 sm:pt-20">
-        <div className="container-site grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
-          <div>
-            <p className="eyebrow mb-5">Events</p>
-            <h1 className="h-page">
-              Where the<br />community meets
-            </h1>
-          </div>
-          <div>
-            <p className="lead mb-8 max-w-md">
-              Hackathons, demo days, startup visits and late build nights. Every public event goes up
-              on our Luma calendar first.
-            </p>
-            <a href={LUMA_CALENDAR} target="_blank" rel="noopener noreferrer" className="btn btn-light">
-              Follow on Luma
-              <ArrowUpRight size={14} weight="bold" />
-            </a>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Events"
+        title="Where the community meets"
+        lead="Hackathons, demo days, startup visits and late build nights. Every public event goes up on our Luma calendar first."
+        actions={
+          <a href={LUMA_CALENDAR} target="_blank" rel="noopener noreferrer" className="btn btn-light">
+            Follow on Luma
+            <ArrowUpRight size={14} weight="bold" />
+          </a>
+        }
+      />
 
       {/* Upcoming */}
       {upcoming.length > 0 && (
@@ -70,14 +61,14 @@ export default function EventsPage() {
                     fill
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 340px"
-                                      />
-                  <span className="absolute left-3 top-3 rounded-full bg-navy/80 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-sm">
-                    {event.tag}
+                  />
+                </div>
+                <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+                  <span className="rounded-full border border-white/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white/80">{event.tag}</span>
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">
+                    {formatEventDate(event.start)}
                   </span>
                 </div>
-                <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">
-                  {formatEventDate(event.start)}
-                </p>
                 <h3 className="mt-1.5 text-[15px] sm:text-[17px] font-bold leading-snug text-white">
                   {event.title}
                 </h3>

@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Page changes run inside a browser View Transition (cross-fade, see app/template.tsx).
+  experimental: { viewTransition: true },
   images: {
     // Optimised images are keyed by source content, so they can be cached for a month.
     minimumCacheTTL: 2678400,

@@ -149,23 +149,24 @@ export default function EventsCarousel({
                   fill
                   sizes="(max-width: 640px) 78vw, (max-width: 1024px) 48vw, 340px"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                                  />
-                <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-                  <span className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white ${upcoming ? "bg-pink" : "bg-navy/80 backdrop-blur-sm"}`}>
+                />
+              </div>
+              {/* Labels sit under the cover, never on top of the event artwork */}
+              <div className="pt-4">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                  <span
+                    className={upcoming
+                      ? "rounded-full bg-pink px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white"
+                      : "rounded-full border border-white/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white/80"}
+                  >
                     {upcoming ? "Upcoming" : e.tag}
                   </span>
-                  {e.membersOnly && (
-                    <span className="rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] bg-navy/80 text-white backdrop-blur-sm">
-                      Members
-                    </span>
-                  )}
+                  {e.membersOnly && <span className="rounded-full border border-white/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white/80">Members</span>}
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/60">
+                    {formatEventDate(e.start)}
+                    {e.venue ? `, ${e.venue}` : ""}
+                  </span>
                 </div>
-              </div>
-              <div className="pt-4">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/60">
-                  {formatEventDate(e.start)}
-                  {e.venue ? `, ${e.venue}` : ""}
-                </p>
                 <h3 className="mt-2 line-clamp-2 text-[17px] font-bold leading-snug text-white">
                   {e.title}
                   <ArrowUpRight
