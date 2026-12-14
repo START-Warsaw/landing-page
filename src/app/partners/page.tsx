@@ -13,6 +13,7 @@ import {
   Users,
   ChalkboardTeacher,
   Buildings,
+  LinkedinLogo,
 } from "@phosphor-icons/react/dist/ssr";
 import FaqAccordion from "@/components/FaqAccordion";
 import LogoMarquee from "@/components/LogoMarquee";
@@ -111,6 +112,7 @@ const proof = [
 ];
 
 const CONTACT = "mailto:board@startwarsaw.org";
+const LINKEDIN = "https://www.linkedin.com/in/yauhenifutryn/";
 
 export default function PartnersPage() {
   return (
@@ -229,7 +231,16 @@ export default function PartnersPage() {
                   />
                 </div>
                 <div>
-                  <p className="text-[17px] font-bold text-white">Yauheni Futryn</p>
+                  <a
+                    href={LINKEDIN}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-[17px] font-bold text-white underline-offset-4 transition-colors hover:text-pink hover:underline"
+                  >
+                    Yauheni Futryn
+                    <LinkedinLogo size={16} weight="fill" aria-hidden />
+                    <span className="sr-only">(LinkedIn, opens in a new tab)</span>
+                  </a>
                   <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/60">
                     Head of Partnerships
                   </p>
@@ -239,6 +250,25 @@ export default function PartnersPage() {
                 Tell us what you want to achieve and we&apos;ll propose the right format, from a single
                 workshop to a semester-long partnership.
               </p>
+              {/* Desktop only: on a phone you are already holding the device you would scan with */}
+              <a
+                href={LINKEDIN}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mb-7 hidden items-center gap-5 rounded-xl border border-white/10 p-3 transition-colors hover:border-white/25 lg:flex"
+              >
+                <Image
+                  src="/assets/qr-linkedin-yauheni.svg"
+                  alt="QR code linking to Yauheni Futryn on LinkedIn"
+                  width={96}
+                  height={96}
+                  unoptimized
+                  className="size-24 shrink-0 rounded-lg"
+                />
+                <span className="text-[13px] font-semibold leading-snug text-white/70 group-hover:text-white">
+                  Scan to connect on LinkedIn
+                </span>
+              </a>
               <a href={CONTACT} className="btn btn-primary w-full">
                 Email us
                 <ArrowUpRight size={14} weight="bold" />

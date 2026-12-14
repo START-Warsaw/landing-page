@@ -15,10 +15,10 @@ export default function HistoryFade() {
         requestAnimationFrame(() => {
           document.querySelector("[data-page]")?.animate(
             [
-              { opacity: 0, transform: "translateY(8px)" },
+              { opacity: 0, transform: "translateY(18px)" },
               { opacity: 1, transform: "none" },
             ],
-            { duration: 200, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+            { duration: 340, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
           );
         }),
       );
