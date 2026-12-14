@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 
 const pillars = ["Education", "Community", "Hands-on experience"];
 
 export default function AboutSection() {
   return (
-    <section className="bg-navy-dark border-t border-white/5 py-24">
+    <section className="bg-navy-dark border-t border-white/5 py-14 sm:py-20">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
 
@@ -45,7 +46,7 @@ export default function AboutSection() {
               className="inline-flex items-center gap-3 bg-pink text-white text-[11px] font-bold uppercase tracking-[0.18em] px-7 py-3.5 rounded-xl hover:opacity-90 transition-opacity group"
             >
               Discover How Our Community Is Run
-              <span className="group-hover:translate-x-1 transition-transform">→</span>
+              <ArrowRight size={14} weight="bold" className="group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
 
@@ -58,7 +59,6 @@ export default function AboutSection() {
               className="object-cover"
               sizes="(max-width: 1024px) 100vw, 50vw"
             />
-            <div className="absolute inset-0 bg-black/20" />
           </div>
 
         </div>

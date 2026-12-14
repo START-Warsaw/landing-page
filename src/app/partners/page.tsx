@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import {
@@ -13,20 +12,9 @@ import {
   Buildings,
 } from "@phosphor-icons/react/dist/ssr";
 import FaqAccordion from "@/components/FaqAccordion";
+import LogoMarquee from "@/components/LogoMarquee";
 
 export const metadata = { title: "Partners – START Warsaw" };
-
-const partners: { name: string; src: string; width?: number; height?: number }[] = [
-  { name: "Lovable",    src: "/assets/brands/lovable.svg" },
-  { name: "Cursor",     src: "/assets/brands/cursor.svg" },
-  { name: "OpenAI",     src: "/assets/brands/openai-white-lockup.png", width: 168, height: 46 },
-  { name: "ElevenLabs", src: "/assets/brands/elevenlabs.png", width: 220, height: 28 },
-  { name: "EWOR",       src: "/assets/brands/ewor.png", width: 150, height: 37 },
-  { name: "PKO BP",     src: "/assets/brands/PKO.svg" },
-  { name: "Coca-Cola",  src: "/assets/brands/cocacola.svg" },
-  { name: "WSB",        src: "/assets/brands/wsb.svg" },
-];
-const doubled = [...partners, ...partners, ...partners, ...partners];
 
 const whyPillars = [
   {
@@ -134,7 +122,7 @@ export default function PartnersPage() {
       <main className="bg-navy">
 
         {/* Hero — Warsaw skyline background */}
-        <section className="relative border-b border-white/5 py-36 overflow-hidden">
+        <section className="relative border-b border-white/5 py-20 sm:py-28 overflow-hidden">
           <Image
             src="/assets/images/warsaw_skyline.png"
             alt="Warsaw skyline"
@@ -211,30 +199,13 @@ export default function PartnersPage() {
               Supported Us Leading<br />Organizations
             </h2>
           </div>
-          <div className="overflow-hidden relative">
-            <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-navy-dark to-transparent z-10 pointer-events-none" />
-            <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-navy-dark to-transparent z-10 pointer-events-none" />
-            <div className="marquee-track gap-16 items-center">
-              {doubled.map((partner, i) => (
-                <div key={i} className="flex items-center justify-center h-16 px-12 shrink-0">
-                <Image
-                  src={partner.src}
-                  alt={partner.name}
-                  width={partner.width ?? 140}
-                  height={partner.height ?? 56}
-                  className="object-contain max-h-12 filter brightness-0 invert opacity-50 hover:opacity-100 transition-opacity"
-                  unoptimized
-                />
-              </div>
-              ))}
-            </div>
-          </div>
+          <LogoMarquee />
         </section>
 
         {/* Why Partner */}
-        <section className="border-b border-white/5 py-28">
+        <section className="border-b border-white/5 py-16 sm:py-24">
           <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-            <div className="max-w-3xl mb-16">
+            <div className="max-w-3xl mb-8 sm:mb-12">
               <p className="text-pink text-[11px] font-semibold uppercase tracking-[0.25em] mb-6">
                 Why Start
               </p>
@@ -268,9 +239,9 @@ export default function PartnersPage() {
         </section>
 
         {/* Collaboration options */}
-        <section className="bg-navy-dark border-b border-white/5 py-28">
+        <section className="bg-navy-dark border-b border-white/5 py-16 sm:py-24">
           <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-            <div className="max-w-3xl mb-16">
+            <div className="max-w-3xl mb-8 sm:mb-12">
               <p className="text-pink text-[11px] font-semibold uppercase tracking-[0.25em] mb-6">
                 Collaboration
               </p>
@@ -303,9 +274,9 @@ export default function PartnersPage() {
         </section>
 
         {/* FAQ */}
-        <section className="border-b border-white/5 py-28">
+        <section className="border-b border-white/5 py-16 sm:py-24">
           <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-            <div className="max-w-3xl mb-16">
+            <div className="max-w-3xl mb-8 sm:mb-12">
               <p className="text-pink text-[11px] font-semibold uppercase tracking-[0.25em] mb-6">
                 FAQ
               </p>
@@ -318,7 +289,7 @@ export default function PartnersPage() {
         </section>
 
         {/* Final CTA */}
-        <section className="relative py-28 overflow-hidden">
+        <section className="relative py-16 sm:py-24 overflow-hidden">
           <Image
             src="/assets/images/warsaw_skyline.png"
             alt="Warsaw skyline"

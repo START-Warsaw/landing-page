@@ -1,122 +1,155 @@
 import Link from "next/link";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  FacebookLogo,
+  InstagramLogo,
+  LinkedinLogo,
+} from "@phosphor-icons/react/dist/ssr";
+
+const columns = [
+  {
+    title: "Explore",
+    links: [
+      { label: "About us", href: "/about-us" },
+      { label: "People", href: "/people" },
+      { label: "Events", href: "/events" },
+      { label: "Partners", href: "/partners" },
+    ],
+  },
+  {
+    title: "Get involved",
+    links: [
+      { label: "Apply", href: "/apply" },
+      { label: "Partner with us", href: "/partners" },
+      { label: "Jobs board", href: "/jobs" },
+      { label: "Donate", href: "/donate" },
+    ],
+  },
+  {
+    title: "Follow",
+    links: [
+      { label: "Luma calendar", href: "https://luma.com/startwarsaw", external: true },
+      { label: "LinkedIn", href: "https://www.linkedin.com/company/startwarsaw", external: true },
+      { label: "Instagram", href: "https://www.instagram.com/startwarsaw", external: true },
+      { label: "Facebook", href: "https://www.facebook.com/startwarsaw", external: true },
+    ],
+  },
+] as const;
+
+const socials = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/startwarsaw", Icon: LinkedinLogo },
+  { label: "Instagram", href: "https://www.instagram.com/startwarsaw", Icon: InstagramLogo },
+  { label: "Facebook", href: "https://www.facebook.com/startwarsaw", Icon: FacebookLogo },
+];
 
 export default function Footer() {
   return (
-    <footer className="bg-navy border-t border-white/10">
-      {/* Main footer */}
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 py-16">
-        <div className="grid md:grid-cols-3 gap-12">
-          {/* Brand */}
-          <div>
-            <div className="mb-5">
-              <img src="/logo.svg" alt="START Warsaw" className="h-16 w-auto" />
-            </div>
-            <p className="text-white/40 text-[13px] leading-relaxed max-w-xs">
-              The largest student-run entrepreneurship community in Warsaw. Empowering
-              the next generation of founders.
-            </p>
-          </div>
-
-          {/* Navigation */}
-          <div>
-            <p className="text-white/40 text-[10px] uppercase tracking-[0.2em] font-semibold mb-6">
-              Navigation
-            </p>
-            <div className="space-y-3">
-              {[
-                { label: "Home", href: "/" },
-                { label: "About Us", href: "/about-us" },
-                { label: "People", href: "/people" },
-                { label: "Partners", href: "/partners" },
-                { label: "Events", href: "/events" },
-                { label: "Apply Now", href: "/apply" },
-              ].map((link) => (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  className="block text-white/50 hover:text-white text-[13px] transition-colors"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {/* Social & Links */}
-          <div>
-            <p className="text-white/40 text-[10px] uppercase tracking-[0.2em] font-semibold mb-6">
-              Connect
-            </p>
-            <div className="space-y-3">
-              <a
-                href="https://www.linkedin.com/company/startwarsaw"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 text-white/50 hover:text-white text-[13px] transition-colors group"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="shrink-0">
-                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                </svg>
-                LinkedIn
-              </a>
-              <a
-                href="https://www.instagram.com/startwarsaw"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 text-white/50 hover:text-white text-[13px] transition-colors group"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="shrink-0">
-                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                </svg>
-                Instagram
-              </a>
-              <a
-                href="https://www.facebook.com/startwarsaw"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 text-white/50 hover:text-white text-[13px] transition-colors group"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="shrink-0">
-                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                </svg>
-                Facebook
-              </a>
-            </div>
+    <footer className="relative overflow-hidden border-t border-white/10 bg-navy-dark">
+      {/* Closing call to action */}
+      <div className="mx-auto grid max-w-[1400px] gap-8 px-6 py-14 sm:py-20 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:px-10">
+        <h2 className="text-[clamp(36px,6vw,84px)] font-black uppercase leading-[0.95] tracking-tight text-white">
+          Build something
+          <br />
+          <span className="text-pink">with us.</span>
+        </h2>
+        <div className="lg:pb-2">
+          <p className="mb-6 max-w-md text-[15px] leading-relaxed text-white/65">
+            Students who want to build, founders looking for talent, companies that want
+            to back the next generation: there is a seat at the table.
+          </p>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/apply"
+              className="group inline-flex items-center justify-center gap-2 rounded-xl bg-pink px-7 py-4 text-[11px] font-bold uppercase tracking-[0.18em] text-white transition-opacity hover:opacity-90"
+            >
+              Join the community
+              <ArrowRight size={14} weight="bold" className="transition-transform group-hover:translate-x-0.5" />
+            </Link>
+            <Link
+              href="/partners"
+              className="inline-flex items-center justify-center rounded-xl border border-white/25 px-7 py-4 text-[11px] font-bold uppercase tracking-[0.18em] text-white transition-colors hover:border-white/60"
+            >
+              Partner with us
+            </Link>
           </div>
         </div>
       </div>
 
-      {/* Bottom bar */}
-      <div className="border-t border-white/5">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 py-5 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-white/30 text-[11px]">
-            © 2026 START Warsaw. All rights reserved.
-          </p>
-          <p className="text-white/20 text-[11px]">
-            Inspired by{" "}
-            <a
-              href="https://startmunich.de"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white/50 transition-colors"
-            >
-              startmunich.de
-            </a>
-          </p>
-          <div className="flex items-center gap-6">
-            <Link
-              href="/legal-notice"
-              className="text-white/30 hover:text-white/70 text-[11px] uppercase tracking-[0.15em] transition-colors"
-            >
-              Legal Notice
-            </Link>
-            <Link
-              href="/privacy-policy"
-              className="text-white/30 hover:text-white/70 text-[11px] uppercase tracking-[0.15em] transition-colors"
-            >
-              Privacy Policy
-            </Link>
+      {/* Links */}
+      <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/10 py-12 sm:grid-cols-4 sm:py-14">
+          <div className="col-span-2 sm:col-span-1">
+            <p className="max-w-[240px] text-[14px] leading-relaxed text-white/60">
+              The largest student-run entrepreneurship community in Warsaw. Part of the START
+              network across Europe and beyond.
+            </p>
+            <div className="mt-5 flex gap-2">
+              {socials.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="grid size-10 place-items-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-white/50 hover:text-white"
+                >
+                  <Icon size={18} />
+                </a>
+              ))}
+            </div>
           </div>
+
+          {columns.map((col) => (
+            <nav key={col.title} aria-label={col.title}>
+              <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/45">
+                {col.title}
+              </p>
+              <ul className="space-y-2.5">
+                {col.links.map((l) => (
+                  <li key={l.label}>
+                    {"external" in l ? (
+                      <a
+                        href={l.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex items-center gap-1 text-[14px] text-white/75 transition-colors hover:text-white"
+                      >
+                        {l.label}
+                        <ArrowUpRight size={12} weight="bold" className="text-white/35 transition-colors group-hover:text-white" />
+                      </a>
+                    ) : (
+                      <Link href={l.href} className="text-[14px] text-white/75 transition-colors hover:text-white">
+                        {l.label}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+      </div>
+
+      {/* Signature: the full lockup, edge to edge */}
+      <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/logo.svg" alt="START Warsaw" className="mx-auto block h-auto w-full max-w-[560px] select-none py-4 opacity-95" draggable={false} />
+      </div>
+
+      {/* Bottom bar */}
+      <div className="mx-auto flex max-w-[1400px] flex-col gap-3 px-6 py-6 text-[12px] text-white/45 sm:flex-row sm:items-center sm:justify-between lg:px-10">
+        <p>© {new Date().getFullYear()} START Warsaw</p>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <Link href="/legal-notice" className="transition-colors hover:text-white">
+            Legal notice
+          </Link>
+          <Link href="/privacy-policy" className="transition-colors hover:text-white">
+            Privacy policy
+          </Link>
+          <a href="https://startmunich.de" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">
+            Inspired by START Munich
+          </a>
         </div>
       </div>
     </footer>

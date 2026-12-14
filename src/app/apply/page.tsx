@@ -126,7 +126,7 @@ export default function ApplyPage() {
             style={{ backgroundColor: "rgba(128,1,31,0.2)" }}
           />
 
-          <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-10 py-36">
+          <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-10 py-20 sm:py-28">
             {/* Status badge */}
             <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/15 rounded-full px-4 py-2 mb-10">
               <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
@@ -151,9 +151,9 @@ export default function ApplyPage() {
         </section>
 
         {/* Application process */}
-        <section className="border-b border-white/5 py-28">
+        <section className="border-b border-white/5 py-16 sm:py-24">
           <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-            <div className="mb-16">
+            <div className="mb-8 sm:mb-12">
               <p className="text-white/40 text-[11px] font-semibold uppercase tracking-[0.3em] mb-3">
                 The Process
               </p>
@@ -189,9 +189,9 @@ export default function ApplyPage() {
         </section>
 
         {/* What you get */}
-        <section className="bg-navy-dark border-b border-white/5 py-28">
+        <section className="bg-navy-dark border-b border-white/5 py-16 sm:py-24">
           <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-            <div className="mb-16">
+            <div className="mb-8 sm:mb-12">
               <p className="text-white/40 text-[11px] font-semibold uppercase tracking-[0.3em] mb-3">
                 Membership
               </p>
@@ -241,9 +241,9 @@ export default function ApplyPage() {
         </section>
 
         {/* FAQ */}
-        <section className="border-b border-white/5 py-28">
+        <section className="border-b border-white/5 py-16 sm:py-24">
           <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-            <div className="max-w-3xl mb-16">
+            <div className="max-w-3xl mb-8 sm:mb-12">
               <p className="text-pink text-[11px] font-semibold uppercase tracking-[0.25em] mb-6">
                 FAQ
               </p>
@@ -256,7 +256,7 @@ export default function ApplyPage() {
         </section>
 
         {/* CTA */}
-        <section className="relative py-36 overflow-hidden">
+        <section className="relative py-20 sm:py-28 overflow-hidden">
           <Image
             src="/assets/images/inovo-visit.jpg"
             alt="START Warsaw"

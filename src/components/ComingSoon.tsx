@@ -7,7 +7,7 @@ export default function ComingSoon({ title }: { title: string }) {
     <>
       <Navbar />
       <div className="h-[68px]" />
-      <main className="min-h-screen bg-navy flex flex-col items-center justify-center px-6 pb-24">
+      <main className="min-h-screen bg-navy flex flex-col items-center justify-center px-6 pb-14 sm:pb-20">
         <p className="text-white/30 text-[11px] uppercase tracking-[0.3em] font-semibold mb-6">
           {title}
         </p>

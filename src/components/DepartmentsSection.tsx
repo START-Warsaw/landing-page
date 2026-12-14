@@ -83,8 +83,8 @@ export default function DepartmentsSection() {
   const dept = departments[active];
 
   return (
-    <section className="border-t border-white/5 py-24 px-6 lg:px-10">
-      <div className="max-w-[1400px] mx-auto mb-16">
+    <section className="border-t border-white/5 py-14 sm:py-20 px-6 lg:px-10">
+      <div className="max-w-[1400px] mx-auto mb-8 sm:mb-12">
         <p className="text-white/40 text-[11px] font-semibold uppercase tracking-[0.3em] mb-3">
           Where You Fit
         </p>
@@ -96,7 +96,7 @@ export default function DepartmentsSection() {
         </p>
       </div>
 
-      <div className="max-w-[1400px] mx-auto grid lg:grid-cols-2 gap-16 items-center">
+      <div className="max-w-[1400px] mx-auto grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
 
         {/* Left: detail card */}
         <div className="bg-[#08081a] border border-white/10 rounded-2xl p-10 min-h-[360px]">

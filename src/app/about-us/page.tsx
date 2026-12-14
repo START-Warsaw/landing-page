@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -35,19 +34,19 @@ export default function AboutUsPage() {
       <main className="bg-navy text-white min-h-screen">
 
         {/* ── Hero ── */}
-        <section className="relative pt-[120px] pb-0 overflow-hidden">
+        <section className="relative pt-14 sm:pt-20 pb-0 overflow-hidden">
           <div className="max-w-[1400px] mx-auto px-6 lg:px-10 relative z-10">
             <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-end">
 
               {/* Left */}
-              <div className="pb-24">
+              <div className="pb-14 sm:pb-20">
                 <p className="text-pink text-[11px] font-semibold uppercase tracking-[0.3em] mb-6">
                   Who We Are
                 </p>
                 <h1 className="text-[clamp(48px,7vw,100px)] font-black text-white uppercase leading-none tracking-tight mb-10">
                   A community<br />built on<br />ambition.
                 </h1>
-                <p className="text-white/90 text-[clamp(15px,1.4vw,18px)] leading-relaxed font-semibold mb-14">
+                <p className="text-white/90 text-[clamp(15px,1.4vw,18px)] leading-relaxed font-semibold mb-8 sm:mb-10">
                   A student-led community at the heart of Warsaw&apos;s startup scene —
                   turning bold ideas into real ventures since 2026.
                 </p>
@@ -83,7 +82,7 @@ export default function AboutUsPage() {
         </section>
 
         {/* ── Mission & Vision ── */}
-        <section className="bg-navy-dark border-t border-white/5 py-24 px-6">
+        <section className="bg-navy-dark border-t border-white/5 py-14 sm:py-20 px-6">
           <div className="max-w-[1400px] mx-auto">
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-navy rounded-2xl border border-white/10 p-7 sm:p-12 lg:p-16">
@@ -115,7 +114,7 @@ export default function AboutUsPage() {
         </section>
 
         {/* ── Board ── */}
-        <section className="bg-navy-dark border-t border-white/5 py-24 px-6">
+        <section className="bg-navy-dark border-t border-white/5 py-14 sm:py-20 px-6">
           <div className="max-w-[1400px] mx-auto">
             <p className="text-pink text-[11px] font-semibold uppercase tracking-[0.3em] mb-4">
               Leadership
@@ -123,7 +122,7 @@ export default function AboutUsPage() {
             <h2 className="text-[clamp(32px,4vw,56px)] font-black text-white uppercase leading-tight tracking-tight">
               Founders & Board
             </h2>
-            <p className="text-white/40 text-[13px] font-semibold tracking-[0.1em] mt-2 mb-16">
+            <p className="text-white/40 text-[13px] font-semibold tracking-[0.1em] mt-2 mb-8 sm:mb-12">
               2026 / 2027
             </p>
 
@@ -161,8 +160,8 @@ export default function AboutUsPage() {
         </section>
 
         {/* ── Member Journey ── */}
-        <section className="border-t border-white/5 py-24 px-6 lg:px-10">
-          <div className="max-w-[1400px] mx-auto mb-14">
+        <section className="border-t border-white/5 py-14 sm:py-20 px-6 lg:px-10">
+          <div className="max-w-[1400px] mx-auto mb-8 sm:mb-10">
             <p className="text-white/40 text-[11px] font-semibold uppercase tracking-[0.3em] mb-3">Your Path</p>
             <h2 className="text-[clamp(40px,5vw,72px)] font-black text-white uppercase leading-none tracking-tight">
               Member Journey
@@ -202,31 +201,6 @@ export default function AboutUsPage() {
 
         <InternalEventsSection />
 
-        {/* ── CTA ── */}
-        <section className="border-t border-white/5 py-28 px-6 text-center">
-          <div className="max-w-2xl mx-auto">
-            <p className="text-pink text-[11px] font-semibold uppercase tracking-[0.3em] mb-6">
-              Get Involved
-            </p>
-            <h2 className="text-[clamp(36px,5vw,68px)] font-black text-white uppercase leading-tight tracking-tight mb-8">
-              Want to learn more about us?
-            </h2>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/people"
-                className="bg-pink text-white px-10 py-4 text-[11px] font-bold uppercase tracking-[0.2em] hover:opacity-90 transition-opacity rounded-xl"
-              >
-                Meet Our People
-              </Link>
-              <Link
-                href="/apply"
-                className="border border-white/30 text-white px-10 py-4 text-[11px] font-bold uppercase tracking-[0.2em] hover:bg-white/10 hover:border-white/60 transition-all rounded-xl"
-              >
-                Apply Now
-              </Link>
-            </div>
-          </div>
-        </section>
 
       </main>
       <Footer />

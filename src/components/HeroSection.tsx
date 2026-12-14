@@ -12,11 +12,9 @@ const heroImages = [
 
 export default function HeroSection() {
   const [current, setCurrent] = useState(0);
-  const [prev, setPrev] = useState<number | null>(null);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setPrev(current);
       setCurrent((c) => (c + 1) % heroImages.length);
     }, 5000);
     return () => clearInterval(interval);
@@ -85,7 +83,7 @@ export default function HeroSection() {
         {heroImages.map((_, i) => (
           <button
             key={i}
-            onClick={() => { setPrev(current); setCurrent(i); }}
+            onClick={() => { setCurrent(i); }}
             className={`h-1.5 rounded-full transition-all duration-300 ${
               i === current ? "w-10 bg-pink" : "w-4 bg-white/30"
             }`}

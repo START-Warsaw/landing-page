@@ -79,8 +79,8 @@ export default function InternalEventsSection() {
   const activeEvent = events[active];
 
   return (
-    <section className="border-t border-white/5 py-24 px-6 lg:px-10">
-      <div className="max-w-[1400px] mx-auto mb-14">
+    <section className="border-t border-white/5 py-14 sm:py-20 px-6 lg:px-10">
+      <div className="max-w-[1400px] mx-auto mb-8 sm:mb-10">
         <p className="text-white/40 text-[11px] font-semibold uppercase tracking-[0.3em] mb-3">
           Community Life
         </p>

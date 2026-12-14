@@ -10,6 +10,7 @@ let inDir = URL(fileURLWithPath: args[1]), outDir = URL(fileURLWithPath: args[2]
 let faceFrac = 0.30   // face box height / frame height
 let eyeY = 0.40       // face box centre from top
 let outW = 800, outH = 1000
+let minCropH = 460.0  // never crop tighter than this many source pixels, so small originals stay sharp
 let files = try FileManager.default.contentsOfDirectory(atPath: inDir.path).sorted()
 for name in files {
   let url = inDir.appendingPathComponent(name)
@@ -28,7 +29,7 @@ for name in files {
     let fh = b.height * ih
     cx = b.midX * iw
     cyTop = (1 - b.midY) * ih
-    cropH = fh / faceFrac
+    cropH = max(fh / faceFrac, min(minCropH, ih, iw * Double(outH) / Double(outW)))
     note = String(format: "faces=%d fh=%.0f", faces.count, fh)
   } else {
     cropH = ih; cx = iw / 2; cyTop = ih * 0.35; note = "NOFACE"

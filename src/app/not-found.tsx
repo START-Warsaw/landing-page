@@ -9,7 +9,7 @@ export default function NotFound() {
     <>
       <Navbar />
       <div className="h-[68px]" />
-      <main className="min-h-screen bg-navy flex flex-col items-center justify-center px-6 pb-24 relative overflow-hidden">
+      <main className="min-h-screen bg-navy flex flex-col items-center justify-center px-6 pb-14 sm:pb-20 relative overflow-hidden">
         <div
           className="animate-blob absolute right-[15%] top-20 h-[500px] w-[500px] rounded-full blur-[128px] pointer-events-none"
           style={{ backgroundColor: "rgba(128,1,31,0.15)" }}

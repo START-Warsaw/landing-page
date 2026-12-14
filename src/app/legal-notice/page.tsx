@@ -8,12 +8,12 @@ export default function LegalNoticePage() {
     <>
       <Navbar />
       <div className="h-[68px]" />
-      <main className="min-h-screen bg-navy px-6 pt-[140px] pb-24">
+      <main className="min-h-screen bg-navy px-6 pt-16 sm:pt-24 pb-14 sm:pb-20">
         <div className="max-w-[800px] mx-auto">
           <p className="text-white/40 text-[11px] uppercase tracking-[0.3em] font-semibold mb-6">
             Legal
           </p>
-          <h1 className="text-[clamp(40px,6vw,72px)] font-black text-white uppercase leading-none tracking-tight mb-16">
+          <h1 className="text-[clamp(40px,6vw,72px)] font-black text-white uppercase leading-none tracking-tight mb-8 sm:mb-12">
             Legal Notice
           </h1>
 

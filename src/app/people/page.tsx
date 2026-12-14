@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -100,12 +99,12 @@ export default function PeoplePage() {
       <main className="bg-navy text-white min-h-screen">
 
         {/* ── Hero ── */}
-        <section className="relative pt-[120px] pb-0 overflow-hidden">
+        <section className="relative pt-14 sm:pt-20 pb-0 overflow-hidden">
           <div className="max-w-[1400px] mx-auto px-6 lg:px-10 relative z-10">
             <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-end">
 
               {/* Left */}
-              <div className="pb-24">
+              <div className="pb-14 sm:pb-20">
                 <p className="text-pink text-[11px] font-semibold uppercase tracking-[0.3em] mb-6">
                   Our People
                 </p>
@@ -136,12 +135,12 @@ export default function PeoplePage() {
         </section>
 
         {/* ── Community Analytics ── */}
-        <section className="bg-navy-dark border-t border-white/5 py-24 px-6">
+        <section className="bg-navy-dark border-t border-white/5 py-14 sm:py-20 px-6">
           <div className="max-w-[1400px] mx-auto">
             <p className="text-pink text-[11px] font-semibold uppercase tracking-[0.3em] mb-4">
               Community Analytics
             </p>
-            <h2 className="text-[clamp(32px,4vw,52px)] font-black text-white uppercase leading-tight tracking-tight mb-16">
+            <h2 className="text-[clamp(32px,4vw,52px)] font-black text-white uppercase leading-tight tracking-tight mb-8 sm:mb-12">
               Who are we?
             </h2>
             <div className="grid md:grid-cols-3 gap-px bg-white/5">
@@ -201,12 +200,12 @@ export default function PeoplePage() {
         </section>
 
         {/* ── Current Board ── */}
-        <section className="border-t border-white/5 py-24 px-6">
+        <section className="border-t border-white/5 py-14 sm:py-20 px-6">
           <div className="max-w-[1400px] mx-auto">
             <p className="text-pink text-[11px] font-semibold uppercase tracking-[0.3em] mb-4">
               Board 25–26
             </p>
-            <h2 className="text-[clamp(32px,4vw,52px)] font-black text-white uppercase leading-tight tracking-tight mb-16">
+            <h2 className="text-[clamp(32px,4vw,52px)] font-black text-white uppercase leading-tight tracking-tight mb-8 sm:mb-12">
               Current Board
             </h2>
 
@@ -234,7 +233,6 @@ export default function PeoplePage() {
                         <span className="text-white/10 text-[80px] font-black">{member.name[0]}</span>
                       </div>
                     )}
-                    <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-navy-dark to-transparent" />
                   </div>
 
                   {/* Info */}
@@ -257,10 +255,10 @@ export default function PeoplePage() {
         {batches.map((batch, i) => (
           <section
             key={batch.key}
-            className={`${i % 2 === 0 ? "bg-navy-dark" : ""} border-t border-white/5 py-24 px-6`}
+            className={`${i % 2 === 0 ? "bg-navy-dark" : ""} border-t border-white/5 py-14 sm:py-20 px-6`}
           >
             <div className="max-w-[1400px] mx-auto">
-              <div className="mb-16">
+              <div className="mb-8 sm:mb-12">
                 {i === 0 && (
                   <p className="text-pink text-[11px] font-semibold uppercase tracking-[0.3em] mb-4">
                     Member Batches
@@ -282,7 +280,7 @@ export default function PeoplePage() {
                         src={m.photo}
                         alt={m.name}
                         fill
-                        className="object-cover transition-all duration-500 [@media(hover:hover)]:grayscale group-hover:grayscale-0 group-hover:scale-105"
+                        className="object-cover transition-all duration-500 group-hover:scale-105"
                         sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 14vw"
                       />
                     </div>
@@ -299,31 +297,6 @@ export default function PeoplePage() {
           </section>
         ))}
 
-        {/* ── CTA ── */}
-        <section className="border-t border-white/5 py-28 px-6 text-center">
-          <div className="max-w-2xl mx-auto">
-            <p className="text-pink text-[11px] font-semibold uppercase tracking-[0.3em] mb-6">
-              Join Us
-            </p>
-            <h2 className="text-[clamp(36px,5vw,68px)] font-black text-white uppercase leading-tight tracking-tight mb-8">
-              Ready to become part of the story?
-            </h2>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/apply"
-                className="bg-pink text-white px-10 py-4 text-[11px] font-bold uppercase tracking-[0.2em] hover:opacity-90 transition-opacity rounded-xl"
-              >
-                Apply Now
-              </Link>
-              <Link
-                href="/about-us"
-                className="border border-white/30 text-white px-10 py-4 text-[11px] font-bold uppercase tracking-[0.2em] hover:bg-white/10 hover:border-white/60 transition-all rounded-xl"
-              >
-                About Us
-              </Link>
-            </div>
-          </div>
-        </section>
 
       </main>
       <Footer />

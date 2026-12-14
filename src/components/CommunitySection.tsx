@@ -25,7 +25,7 @@ export default function CommunitySection() {
 
       {/* Content */}
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10 py-20">
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-24 items-start">
 
           {/* Left */}
           <div>
