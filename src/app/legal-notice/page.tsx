@@ -1,13 +1,9 @@
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 
 export const metadata = { title: "Legal Notice – START Warsaw" };
 
 export default function LegalNoticePage() {
   return (
     <>
-      <Navbar />
-      <div className="h-[68px]" />
       <main className="bg-navy px-6 pt-16 sm:pt-24 pb-14 sm:pb-20">
         <div className="max-w-[800px] mx-auto">
           <p className="eyebrow mb-5">
@@ -86,7 +82,6 @@ export default function LegalNoticePage() {
           </div>
         </div>
       </main>
-      <Footer />
     </>
   );
 }

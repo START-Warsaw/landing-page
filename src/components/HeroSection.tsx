@@ -2,13 +2,16 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import kickoffWs from "../../public/assets/images/kickoff-ws2627.jpg";
+import inovo from "../../public/assets/images/inovo-visit.jpg";
+import monthly from "../../public/assets/images/monthly.jpg";
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react";
 
 const heroImages = [
-  { src: "/assets/images/kickoff-ws2627.jpg", alt: "START Warsaw members at the winter semester kickoff" },
-  { src: "/assets/images/inovo-visit.jpg", alt: "START Warsaw members on a startup visit" },
-  { src: "/assets/images/monthly.jpg", alt: "START Warsaw members at The Monthly" },
+  { src: kickoffWs, alt: "START Warsaw members at the winter semester kickoff" },
+  { src: inovo, alt: "START Warsaw members on a startup visit" },
+  { src: monthly, alt: "START Warsaw members at The Monthly" },
 ];
 
 export default function HeroSection() {
@@ -29,12 +32,12 @@ export default function HeroSection() {
     >
       {heroImages.map((img, i) => (
         <div
-          key={img.src}
+          key={img.alt}
           className="absolute inset-0 transition-opacity duration-1000"
           style={{ opacity: i === current ? 1 : 0 }}
           aria-hidden={i !== current}
         >
-          <Image src={img.src} alt={img.alt} fill className="object-cover" priority={i === 0} sizes="100vw" />
+          <Image src={img.src} alt={img.alt} fill className="object-cover" priority={i === 0} placeholder="blur" sizes="100vw" />
         </div>
       ))}
 
@@ -64,7 +67,7 @@ export default function HeroSection() {
       <div className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1 sm:bottom-10">
         {heroImages.map((img, i) => (
           <button
-            key={img.src}
+            key={img.alt}
             onClick={() => {
               setCurrent(i);
               setPaused(true);

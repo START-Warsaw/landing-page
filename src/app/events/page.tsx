@@ -1,7 +1,5 @@
 import Image from "next/image";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import SectionHeader from "@/components/ui/SectionHeader";
 import EventsCarousel from "@/components/EventsCarousel";
 import { formatEventDate, splitEvents } from "@/data/events";
@@ -18,8 +16,6 @@ export default function EventsPage() {
 
   return (
     <div className="bg-navy">
-      <Navbar />
-      <div className="h-[68px]" />
       <main>
 
       {/* Hero */}
@@ -96,7 +92,6 @@ export default function EventsPage() {
 
       </main>
 
-      <Footer />
     </div>
   );
 }

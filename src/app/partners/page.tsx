@@ -1,8 +1,7 @@
 import Image from "next/image";
+import skyline from "../../../public/assets/images/warsaw-skyline.jpg";
 import type { Metadata } from "next";
 import SectionHeader from "@/components/ui/SectionHeader";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import {
   GraduationCap,
   Megaphone,
@@ -106,14 +105,13 @@ const faqs = [
 export default function PartnersPage() {
   return (
     <>
-      <Navbar />
-      <div className="h-[68px]" />
 
       <main className="bg-navy">
         {/* Hero */}
         <section className="relative overflow-hidden py-20 sm:py-28">
           <Image
-            src="/assets/images/warsaw_skyline.png"
+            src={skyline}
+            placeholder="blur"
             alt=""
             fill
             className="object-cover"
@@ -235,7 +233,6 @@ export default function PartnersPage() {
         </section>
       </main>
 
-      <Footer />
     </>
   );
 }

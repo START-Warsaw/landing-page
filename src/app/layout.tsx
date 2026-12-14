@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.startwarsaw.org"),
@@ -22,7 +24,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="bg-navy text-white antialiased overflow-x-hidden">
+        {/* Shared chrome lives in the layout so it persists across navigations instead of remounting. */}
+        <Navbar />
         {children}
+        <Footer />
       </body>
     </html>
   );

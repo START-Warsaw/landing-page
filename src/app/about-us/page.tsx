@@ -1,6 +1,5 @@
 import Image from "next/image";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import kickoffWs from "../../../public/assets/images/kickoff-ws2627.jpg";
 import InternalEventsSection from "@/components/InternalEventsSection";
 import DepartmentsSection from "@/components/DepartmentsSection";
 import SectionHeader from "@/components/ui/SectionHeader";
@@ -42,8 +41,6 @@ const pillars = [
 export default function AboutUsPage() {
   return (
     <>
-      <Navbar />
-      <div className="h-[68px]" />
       <main className="bg-navy text-white">
 
         {/* Hero */}
@@ -66,7 +63,8 @@ export default function AboutUsPage() {
             </div>
             <div className="relative h-[300px] overflow-hidden rounded-2xl sm:h-[440px] lg:h-[640px] lg:rounded-b-none">
               <Image
-                src="/assets/images/kickoff-ws2627.jpg"
+                src={kickoffWs}
+            placeholder="blur"
                 alt="START Warsaw members at the winter semester kickoff"
                 fill
                 className="object-cover"
@@ -143,7 +141,6 @@ export default function AboutUsPage() {
 
         <InternalEventsSection />
       </main>
-      <Footer />
     </>
   );
 }

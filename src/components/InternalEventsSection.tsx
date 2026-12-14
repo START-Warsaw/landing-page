@@ -2,6 +2,12 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import monthly from "../../public/assets/images/monthly.jpg";
+import kickoffSs from "../../public/assets/images/kickoff-ss26.jpg";
+import hackerHouse from "../../public/assets/images/hacker-house.jpg";
+import inovo from "../../public/assets/images/inovo-visit.jpg";
+import summit from "../../public/assets/images/start-summit.jpg";
+import kickoffWs from "../../public/assets/images/kickoff-ws2627.jpg";
 import { CalendarDots, UsersThree, Hammer, Lightbulb, MapPin, Sparkle } from "@phosphor-icons/react";
 import SectionHeader from "@/components/ui/SectionHeader";
 
@@ -12,7 +18,7 @@ const events = [
     cadence: "Monthly",
     description:
       "Each month all active members meet to share updates, pitch their ideas, and connect across the community.",
-    image: "/assets/images/monthly.jpg",
+    image: monthly,
   },
   {
     Icon: UsersThree,
@@ -20,7 +26,7 @@ const events = [
     cadence: "Weekly",
     description:
       "Meet with your department to align on projects, share progress, and keep things moving forward.",
-    image: "/assets/images/kickoff-ss26.jpg",
+    image: kickoffSs,
   },
   {
     Icon: Hammer,
@@ -28,7 +34,7 @@ const events = [
     cadence: "Recurring",
     description:
       "Spend the weekend building your own startup. No slides, just execution, prototyping, and raw energy.",
-    image: "/assets/images/hacker-house.JPG",
+    image: hackerHouse,
   },
   {
     Icon: Lightbulb,
@@ -36,7 +42,7 @@ const events = [
     cadence: "Recurring",
     description:
       "Hands-on sessions with VCs, founders, and industry professionals. Practical knowledge you actually use.",
-    image: "/assets/images/inovo-visit.jpg",
+    image: inovo,
   },
   {
     Icon: MapPin,
@@ -44,7 +50,7 @@ const events = [
     cadence: "Recurring",
     description:
       "Visit startups and learn from those who've done it. Get behind the scenes of Warsaw's best companies.",
-    image: "/assets/images/start-summit.jpg",
+    image: summit,
   },
   {
     Icon: Sparkle,
@@ -52,7 +58,7 @@ const events = [
     cadence: null,
     description:
       "Discover many more exciting events and opportunities that come with being part of START Warsaw.",
-    image: "/assets/images/kickoff-ws2627.jpg",
+    image: kickoffWs,
   },
 ];
 
@@ -102,7 +108,7 @@ export default function InternalEventsSection() {
                   {/* Mobile: the photo opens under the active item, so the change is visible where you tapped */}
                   {on && (
                     <div className="relative mb-5 aspect-[16/10] overflow-hidden rounded-2xl lg:hidden">
-                      <Image src={e.image} alt="" fill className="object-cover" sizes="100vw" />
+                      <Image src={e.image} alt="" fill className="object-cover" placeholder="blur" sizes="100vw" />
                     </div>
                   )}
                 </li>
@@ -113,8 +119,9 @@ export default function InternalEventsSection() {
           {/* Desktop photo */}
           <div className="relative hidden min-h-[480px] overflow-hidden rounded-2xl lg:block">
             <Image
-              key={current.image}
+              key={current.image.src}
               src={current.image}
+              placeholder="blur"
               alt={current.title}
               fill
               className="object-cover"

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import summit from "../../public/assets/images/start-summit.jpg";
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 
@@ -52,7 +53,8 @@ export default function CommunitySection() {
         <div className="flex flex-col gap-10">
           <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
             <Image
-              src="/assets/images/start-summit.jpg"
+              src={summit}
+            placeholder="blur"
               alt="START Warsaw members at the START Summit"
               fill
               className="object-cover"

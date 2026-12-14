@@ -1,6 +1,5 @@
 import Image from "next/image";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import kickoffWs from "../../../public/assets/images/kickoff-ws2627.jpg";
 import WaitlistForm from "@/components/WaitlistForm";
 import FaqAccordion from "@/components/FaqAccordion";
 import SectionHeader from "@/components/ui/SectionHeader";
@@ -92,13 +91,12 @@ const faqs = [
 export default function ApplyPage() {
   return (
     <>
-      <Navbar />
-      <div className="h-[68px]" />
       <main className="bg-navy">
         {/* Hero */}
         <section className="relative flex min-h-[78svh] items-center overflow-hidden">
           <Image
-            src="/assets/images/kickoff-ws2627.jpg"
+            src={kickoffWs}
+            placeholder="blur"
             alt=""
             fill
             className="object-cover"
@@ -188,7 +186,6 @@ export default function ApplyPage() {
         </section>
       </main>
 
-      <Footer />
     </>
   );
 }

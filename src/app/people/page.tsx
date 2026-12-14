@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import kickoffSs from "../../../public/assets/images/kickoff-ss26.jpg";
 import SectionHeader from "@/components/ui/SectionHeader";
 import PersonCard from "@/components/ui/PersonCard";
 import { board } from "@/data/board";
@@ -100,8 +99,6 @@ export default function PeoplePage() {
 
   return (
     <>
-      <Navbar />
-      <div className="h-[68px]" />
       <main className="bg-navy text-white">
 
         {/* Hero */}
@@ -118,7 +115,8 @@ export default function PeoplePage() {
             </div>
             <div className="relative h-[300px] overflow-hidden rounded-2xl sm:h-[440px] lg:h-[640px] lg:rounded-b-none">
               <Image
-                src="/assets/images/kickoff-ss26.jpg"
+                src={kickoffSs}
+            placeholder="blur"
                 alt="START Warsaw members at a kickoff"
                 fill
                 className="object-cover"
@@ -197,7 +195,6 @@ export default function PeoplePage() {
           </section>
         ))}
       </main>
-      <Footer />
     </>
   );
 }
