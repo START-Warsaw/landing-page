@@ -21,7 +21,7 @@ const journey = [
   { step: "03", title: "Pick Department", intro: "Develop yourself and shape START Warsaw. What happens here depends on what you do.",
     bullets: ["Choose one of our departments", "Work on real projects with visible impact", "Learn startup skills in practice", "Initiate new formats"] },
   { step: "04", title: "Active Member", intro: "Enjoy the benefits of START and expand your network with exclusive opportunities.",
-    bullets: ["Active for at least 2 semesters", "1 semester break allowed (e.g. Erasmus)", "Join events, speaker nights, and workshops", "Become part of the 4,000+ member START network", "Find co-founders within the community"] },
+    bullets: ["Active for at least 2 semesters", "1 semester break allowed (e.g. Erasmus)", "Join events, speaker nights, and workshops", "Join the START network of 600+ active members", "Find co-founders within the community"] },
   { step: "05", title: "Alumni", intro: "Stay part of the network for life and give back to the next generation.",
     bullets: ["Mentor incoming members", "Access the global START alumni network", "Stay connected to Warsaw's startup scene"] },
 ];

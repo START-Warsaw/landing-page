@@ -9,7 +9,7 @@ const cities = [
 const networkStats = [
   { value: String(cities.length), label: "Cities" },
   { value: "17", label: "Countries" },
-  { value: "4,000+", label: "Members" },
+  { value: "600+", label: "Active members" },
 ];
 
 function CityList({ hidden = false }: { hidden?: boolean }) {

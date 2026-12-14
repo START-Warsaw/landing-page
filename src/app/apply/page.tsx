@@ -57,7 +57,7 @@ const benefits = [
   {
     Icon: Globe,
     title: "Global Network",
-    description: "Connect with the wider START network across 17 countries and 4,000+ members worldwide.",
+    description: "Connect with the wider START network across 17 countries: 600+ active members and 2,000+ alumni.",
   },
   {
     Icon: Trophy,
