@@ -34,33 +34,33 @@ function Bar({ pct, color = "bg-pink" }: { pct: number; color?: string }) {
 const currentBoard = [
   { name: "Patryk Ostern",     role: "Co-President",         dept: "Executive",    photo: "/assets/members/batch_alpha/patryk_ostern.jpg",      linkedin: "https://www.linkedin.com/in/patrykostern/" },
   { name: "Adam Pasierski",    role: "Co-President",         dept: "Executive",    photo: "/assets/members/batch_alpha/adam_pasierski.jpg",     linkedin: "https://www.linkedin.com/in/adam-pasierski/" },
-  { name: "Jakub Tybuski",     role: "Head of FinOps",       dept: "FinOps",       photo: "/assets/members/batch_alpha/jakub_tybuski.png",      linkedin: "https://www.linkedin.com/in/jakub-tyburski-417245220/" },
+  { name: "Jakub Tybuski",     role: "Head of FinOps",       dept: "FinOps",       photo: "/assets/members/batch_alpha/jakub_tybuski.jpg",      linkedin: "https://www.linkedin.com/in/jakub-tyburski-417245220/" },
   { name: "Julia Nobis",       role: "Head of Events",       dept: "Events",       photo: "/assets/members/batch_alpha/julia_nobis.jpg",        linkedin: "https://www.linkedin.com/in/julia-nobis-906075294/" },
   { name: "Tomasz Brzezinski", role: "Head of Marketing",    dept: "Marketing",    photo: "/assets/members/batch_alpha/tomasz_brzezinski.jpg",  linkedin: "https://www.linkedin.com/in/tomaszbrzezinski142/" },
   { name: "Rem Karablin",      role: "Head of People",       dept: "HR",           photo: "/assets/members/batch_alpha/rem_karablin.jpg",       linkedin: "https://www.linkedin.com/in/rem-karablin/" },
-  { name: "Yauheni Futryn",    role: "Head of Partnerships", dept: "Partnerships", photo: "/assets/members/batch_alpha/yauheni_futryn.jpeg",    linkedin: "https://www.linkedin.com/in/yauhenifutryn/" },
+  { name: "Yauheni Futryn",    role: "Head of Partnerships", dept: "Partnerships", photo: "/assets/members/batch_alpha/yauheni_futryn.jpg",    linkedin: "https://www.linkedin.com/in/yauhenifutryn/" },
 ];
 
 const batchAlphaMembers = [
   { id:  1, name: "Adam Pasierski",      photo: "/assets/members/batch_alpha/adam_pasierski.jpg",      linkedin: "https://www.linkedin.com/in/adam-pasierski/" },
-  { id:  2, name: "Ireneusz Dawidowicz", photo: "/assets/members/batch_alpha/ireneusz_dawidowicz.jpeg", linkedin: "https://www.linkedin.com/in/ireneusz-dawidowicz/" },
-  { id:  3, name: "Iza Brudzinska",      photo: "/assets/members/batch_alpha/iza_brudzinska.jpeg",      linkedin: "https://www.linkedin.com/in/izabelabrudzinska/" },
+  { id:  2, name: "Ireneusz Dawidowicz", photo: "/assets/members/batch_alpha/ireneusz_dawidowicz.jpg", linkedin: "https://www.linkedin.com/in/ireneusz-dawidowicz/" },
+  { id:  3, name: "Iza Brudzinska",      photo: "/assets/members/batch_alpha/iza_brudzinska.jpg",      linkedin: "https://www.linkedin.com/in/izabelabrudzinska/" },
   { id:  4, name: "Jakub Kapitan",       photo: "/assets/members/batch_alpha/jakub_kapitan.jpg",        linkedin: "https://www.linkedin.com/in/jakub-kapitan-135341326/" },
   { id:  5, name: "Jakub Koziel",        photo: "/assets/members/batch_alpha/jakub_koziel.jpg",         linkedin: "https://www.linkedin.com/in/jakubkoziel/" },
-  { id:  6, name: "Jakub Tybuski",       photo: "/assets/members/batch_alpha/jakub_tybuski.png",        linkedin: "https://www.linkedin.com/in/jakub-tyburski-417245220/" },
+  { id:  6, name: "Jakub Tybuski",       photo: "/assets/members/batch_alpha/jakub_tybuski.jpg",        linkedin: "https://www.linkedin.com/in/jakub-tyburski-417245220/" },
   { id:  7, name: "Julia Nobis",         photo: "/assets/members/batch_alpha/julia_nobis.jpg",          linkedin: "https://www.linkedin.com/in/julia-nobis-906075294/" },
-  { id:  8, name: "Kacper Warych",       photo: "/assets/members/batch_alpha/kacper_warych.jpeg",       linkedin: "https://www.linkedin.com/in/kacperwarych/" },
-  { id:  9, name: "Konrad Brzoskowski",  photo: "/assets/members/batch_alpha/konrad_brzoskowski.jpeg",  linkedin: "https://www.linkedin.com/in/konrad-brzoskowski/" },
+  { id:  8, name: "Kacper Warych",       photo: "/assets/members/batch_alpha/kacper_warych.jpg",       linkedin: "https://www.linkedin.com/in/kacperwarych/" },
+  { id:  9, name: "Konrad Brzoskowski",  photo: "/assets/members/batch_alpha/konrad_brzoskowski.jpg",  linkedin: "https://www.linkedin.com/in/konrad-brzoskowski/" },
   { id: 10, name: "Michał Antos",        photo: "/assets/members/batch_alpha/michal_antos.jpg",         linkedin: "https://www.linkedin.com/in/michalantos/" },
   { id: 11, name: "Mikołaj Stawicki",    photo: "/assets/members/batch_alpha/mikolaj_stawicki.jpg",     linkedin: "https://www.linkedin.com/in/mikolaj-stawicki/" },
-  { id: 12, name: "Oskar Kalbarczyk",    photo: "/assets/members/batch_alpha/oskar_kalbarczyk.png",     linkedin: "https://www.linkedin.com/in/oskalbarczyk/" },
-  { id: 13, name: "Patryk Borkowski",    photo: "/assets/members/batch_alpha/patryk_borkowski.jpeg",    linkedin: "https://www.linkedin.com/in/patryk-borkowski-pb/" },
+  { id: 12, name: "Oskar Kalbarczyk",    photo: "/assets/members/batch_alpha/oskar_kalbarczyk.jpg",     linkedin: "https://www.linkedin.com/in/oskalbarczyk/" },
+  { id: 13, name: "Patryk Borkowski",    photo: "/assets/members/batch_alpha/patryk_borkowski.jpg",    linkedin: "https://www.linkedin.com/in/patryk-borkowski-pb/" },
   { id: 14, name: "Patryk Ostern",       photo: "/assets/members/batch_alpha/patryk_ostern.jpg",        linkedin: "https://www.linkedin.com/in/patrykostern/" },
   { id: 15, name: "Piotr Czechowski",    photo: "/assets/members/batch_alpha/piotr_czechowski.jpg",     linkedin: "https://www.linkedin.com/in/piotr-czechowski4/" },
   { id: 16, name: "Rem Karablin",        photo: "/assets/members/batch_alpha/rem_karablin.jpg",         linkedin: "https://www.linkedin.com/in/rem-karablin/" },
   { id: 17, name: "Sebastian Wodecki",   photo: "/assets/members/batch_alpha/sebastian_wodecki.jpg",    linkedin: "https://www.linkedin.com/in/sebastian-wodecki/" },
   { id: 18, name: "Tomasz Brzezinski",   photo: "/assets/members/batch_alpha/tomasz_brzezinski.jpg",    linkedin: "https://www.linkedin.com/in/tomaszbrzezinski142/" },
-  { id: 19, name: "Yauheni Futryn",      photo: "/assets/members/batch_alpha/yauheni_futryn.jpeg",      linkedin: "https://www.linkedin.com/in/yauhenifutryn/" },
+  { id: 19, name: "Yauheni Futryn",      photo: "/assets/members/batch_alpha/yauheni_futryn.jpg",      linkedin: "https://www.linkedin.com/in/yauhenifutryn/" },
   { id: 20, name: "Yevhen Maltsev",      photo: "/assets/members/batch_alpha/yevhen_maltsev.jpg",       linkedin: "https://www.linkedin.com/in/yevhen-maltsev-990500296/" },
 ];
 
@@ -69,21 +69,21 @@ const batchBetaMembers = [
   { id:  2, name: "Artem Hordiienko",      photo: "/assets/members/batch_beta/artem_hordiienko.jpg",      linkedin: "https://www.linkedin.com/in/artem-hordiienko/" },
   { id:  3, name: "Bartosz Kostarczyk",    photo: "/assets/members/batch_beta/bartosz_kostarczyk.jpg",    linkedin: "https://www.linkedin.com/in/kostarczyk" },
   { id:  4, name: "Dawid Rutkowski",       photo: "/assets/members/batch_beta/dawid_rutkowski.jpg",       linkedin: "https://www.linkedin.com/in/dawid-rutkowski-pl" },
-  { id:  5, name: "Dominik Dyga",          photo: "/assets/members/batch_beta/dominik_dyga.jpeg",         linkedin: "https://www.linkedin.com/in/dominik-dyga-16a208255/" },
+  { id:  5, name: "Dominik Dyga",          photo: "/assets/members/batch_beta/dominik_dyga.jpg",         linkedin: "https://www.linkedin.com/in/dominik-dyga-16a208255/" },
   { id:  6, name: "Jakub Siuda",           photo: "/assets/members/batch_beta/jakub_siuda.jpg",           linkedin: "https://www.linkedin.com/in/jksiuda/" },
-  { id:  7, name: "Karol Woźniak",         photo: "/assets/members/batch_beta/karol_wozniak.jpeg",        linkedin: "https://www.linkedin.com/in/karwozniak/" },
-  { id:  8, name: "Lidia Krajewska",       photo: "/assets/members/batch_beta/lidia_krajewska.jpeg",      linkedin: "https://www.linkedin.com/in/lidia-krajewska-37ab86395" },
+  { id:  7, name: "Karol Woźniak",         photo: "/assets/members/batch_beta/karol_wozniak.jpg",        linkedin: "https://www.linkedin.com/in/karwozniak/" },
+  { id:  8, name: "Lidia Krajewska",       photo: "/assets/members/batch_beta/lidia_krajewska.jpg",      linkedin: "https://www.linkedin.com/in/lidia-krajewska-37ab86395" },
   { id:  9, name: "Maja Żelazna",          photo: "/assets/members/batch_beta/maja_zelazna.jpg",          linkedin: "https://www.linkedin.com/in/maja-zelazna-70194a" },
   { id: 10, name: "Mikhail Troian",        photo: "/assets/members/batch_beta/mikhail_troian.jpg",        linkedin: "https://www.linkedin.com/in/mikhail-troian/" },
   { id: 11, name: "Mikołaj Mlicki",        photo: "/assets/members/batch_beta/mikolaj_mlicki.jpg",        linkedin: "https://www.linkedin.com/in/miko%C5%82aj-mlicki-b200b22a0/" },
   { id: 12, name: "Robert Miśkiewicz",     photo: "/assets/members/batch_beta/robert_miskiewicz.jpg",     linkedin: "https://www.linkedin.com/in/robert-mi%C5%9Bkiewicz-600273237" },
   { id: 13, name: "Stanisław Tomaszewski", photo: "/assets/members/batch_beta/stanislaw_tomaszewski.jpg", linkedin: "https://www.linkedin.com/in/stanislawtomaszewski/" },
-  { id: 14, name: "Tymon Kostowski",       photo: "/assets/members/batch_beta/tymon_kostowski.jpeg",      linkedin: "https://www.linkedin.com/in/tymon-kostowski/" },
+  { id: 14, name: "Tymon Kostowski",       photo: "/assets/members/batch_beta/tymon_kostowski.jpg",      linkedin: "https://www.linkedin.com/in/tymon-kostowski/" },
   { id: 15, name: "Weronika Żygis",        photo: "/assets/members/batch_beta/weronika_zygis.jpg",        linkedin: "https://www.linkedin.com/in/weronikazygis/" },
-  { id: 16, name: "Wiktor Witczak",        photo: "/assets/members/batch_beta/wiktor_witczak.jpeg",       linkedin: "https://www.linkedin.com/in/wiktor-witczak7/" },
-  { id: 17, name: "Yassin Eldeib",         photo: "/assets/members/batch_beta/yassin_eldeib.png",         linkedin: "https://www.linkedin.com/in/yassin-eldeib-739a28336/" },
-  { id: 18, name: "Zofia Rutkowska",       photo: "/assets/members/batch_beta/zofia_rutkowska.jpeg",      linkedin: "https://www.linkedin.com/in/zofia-rutkowska-9b8902333" },
-  { id: 19, name: "Zuzanna Lesińska",      photo: "/assets/members/batch_beta/zuzanna_lesinska.png",      linkedin: "https://www.linkedin.com/in/zuzanna-lesi%C5%84ska" },
+  { id: 16, name: "Wiktor Witczak",        photo: "/assets/members/batch_beta/wiktor_witczak.jpg",       linkedin: "https://www.linkedin.com/in/wiktor-witczak7/" },
+  { id: 17, name: "Yassin Eldeib",         photo: "/assets/members/batch_beta/yassin_eldeib.jpg",         linkedin: "https://www.linkedin.com/in/yassin-eldeib-739a28336/" },
+  { id: 18, name: "Zofia Rutkowska",       photo: "/assets/members/batch_beta/zofia_rutkowska.jpg",      linkedin: "https://www.linkedin.com/in/zofia-rutkowska-9b8902333" },
+  { id: 19, name: "Zuzanna Lesińska",      photo: "/assets/members/batch_beta/zuzanna_lesinska.jpg",      linkedin: "https://www.linkedin.com/in/zuzanna-lesi%C5%84ska" },
 ];
 
 const batches = [
@@ -226,7 +226,7 @@ export default function PeoplePage() {
                         src={member.photo}
                         alt={member.name}
                         fill
-                        className="object-cover object-[center_20%] group-hover:scale-105 transition-transform duration-500"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
                         sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, (max-width: 1280px) 25vw, 15vw"
                       />
                     ) : (
@@ -282,7 +282,7 @@ export default function PeoplePage() {
                         src={m.photo}
                         alt={m.name}
                         fill
-                        className="object-cover object-[center_25%] transition-all duration-500 [@media(hover:hover)]:grayscale group-hover:grayscale-0 group-hover:scale-105"
+                        className="object-cover transition-all duration-500 [@media(hover:hover)]:grayscale group-hover:grayscale-0 group-hover:scale-105"
                         sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 14vw"
                       />
                     </div>

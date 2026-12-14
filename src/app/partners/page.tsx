@@ -177,7 +177,7 @@ export default function PartnersPage() {
               <div className="flex flex-col sm:flex-row items-start gap-8">
                 <div className="relative w-16 h-16 rounded-full overflow-hidden shrink-0">
                   <Image
-                    src="/assets/members/batch_alpha/yauheni_futryn.jpeg"
+                    src="/assets/members/batch_alpha/yauheni_futryn.jpg"
                     alt="Yauheni Futryn"
                     fill
                     className="object-cover object-center"
