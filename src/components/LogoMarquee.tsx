@@ -14,7 +14,7 @@ function LogoRow({ hidden = false }: { hidden?: boolean }) {
             rel="noopener noreferrer"
             tabIndex={hidden ? -1 : undefined}
             aria-label={hidden ? undefined : `${p.name} (opens in a new tab)`}
-            className="group flex items-center rounded-md outline-offset-8 focus-visible:outline-2 focus-visible:outline-white"
+            className="group flex h-full items-center rounded-md outline-offset-4 focus-visible:outline-2 focus-visible:outline-white"
           >
             {/* Explicit height plus intrinsic width/height attributes: every logo gets a real box, so nothing can overlap. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}

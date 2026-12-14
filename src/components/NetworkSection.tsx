@@ -1,13 +1,13 @@
+// Mirrors the chapter list on startglobal.org/start-network/chapters (22 chapters, checked 2026-12-14).
 const cities = [
-  "Berlin", "Barcelona", "Hamburg", "Helsinki", "Lausanne",
-  "London", "Lima", "Lisbon", "Maastricht", "Mexico City",
-  "Milano", "Munich", "Paris", "Nuremberg", "Quito",
-  "São Paulo", "Stuttgart", "Vaduz", "Vienna", "Warsaw", "Innsbruck",
-  "St. Gallen",
+  "St. Gallen", "Berlin", "Barcelona", "Bogotá", "Hamburg", "Helsinki",
+  "Lausanne", "Lima", "Lisbon", "London", "Maastricht", "Mexico City",
+  "Milan", "Munich", "Nuremberg", "Paris", "Quito", "São Paulo",
+  "Stuttgart", "Vaduz", "Vienna", "Warsaw",
 ];
 
 const networkStats = [
-  { value: "23", label: "Cities" },
+  { value: String(cities.length), label: "Cities" },
   { value: "17", label: "Countries" },
   { value: "4,000+", label: "Members" },
 ];
