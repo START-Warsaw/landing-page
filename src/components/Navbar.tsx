@@ -14,17 +14,35 @@ const navLinks = [
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [closing, setClosing] = useState(false);
+  const shown = menuOpen && !closing;
   const pathname = usePathname();
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
+  // Plain close (toggle, Escape, tapping the current page): play the exit animation, then unmount.
+  const closeMenu = () => {
+    setClosing(true);
+    window.setTimeout(() => {
+      setMenuOpen(false);
+      setClosing(false);
+    }, 180);
+  };
+
   // Close inside the navigation's transition, so the menu stays up until the new page is ready and
-  // then fades out with the page change instead of flashing the old page first.
-  const closeWithPage = () => startTransition(() => setMenuOpen(false));
+  // then cross-fades into it. The flag hides the old page underneath so it cannot show through the
+  // fading menu (see globals.css).
+  const closeWithPage = (href: string) => {
+    if (href === pathname) return closeMenu();
+    const root = document.documentElement;
+    root.setAttribute("data-menu-nav", "");
+    window.setTimeout(() => root.removeAttribute("data-menu-nav"), 1000);
+    startTransition(() => setMenuOpen(false));
+  };
 
   // Close on Escape and lock page scroll while the mobile menu is open.
   useEffect(() => {
     if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeMenu();
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
@@ -66,15 +84,15 @@ export default function Navbar() {
 
         <button
           className="grid size-11 place-items-center text-white lg:hidden"
-          onClick={() => setMenuOpen((o) => !o)}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
+          onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
+          aria-label={shown ? "Close menu" : "Open menu"}
+          aria-expanded={shown}
           aria-controls="mobile-menu"
         >
           <span className="space-y-1.5">
-            <span className={`block h-0.5 w-6 bg-white transition-transform ${menuOpen ? "translate-y-2 rotate-45" : ""}`} />
-            <span className={`block h-0.5 w-6 bg-white transition-opacity ${menuOpen ? "opacity-0" : ""}`} />
-            <span className={`block h-0.5 w-6 bg-white transition-transform ${menuOpen ? "-translate-y-2 -rotate-45" : ""}`} />
+            <span className={`block h-0.5 w-6 bg-white transition-transform duration-200 ${shown ? "translate-y-2 rotate-45" : ""}`} />
+            <span className={`block h-0.5 w-6 bg-white transition-opacity duration-200 ${shown ? "opacity-0" : ""}`} />
+            <span className={`block h-0.5 w-6 bg-white transition-transform duration-200 ${shown ? "-translate-y-2 -rotate-45" : ""}`} />
           </span>
         </button>
       </div>
@@ -82,15 +100,15 @@ export default function Navbar() {
       {menuOpen && (
         <div
           id="mobile-menu"
-          className="absolute inset-x-0 top-full h-[calc(100svh-68px)] overflow-y-auto border-t border-white/10 bg-navy [view-transition-name:mobile-menu] lg:hidden"
+          className={`mobile-menu absolute inset-x-0 top-full h-[calc(100svh-68px)] overflow-y-auto border-t border-white/10 bg-navy [view-transition-name:mobile-menu] lg:hidden ${closing ? "is-closing" : ""}`}
         >
           <ul className="container-site py-6">
-            {navLinks.map((link) => (
-              <li key={link.href} className="border-b border-white/10">
+            {navLinks.map((link, i) => (
+              <li key={link.href} className="border-b border-white/10" style={{ "--i": i } as React.CSSProperties}>
                 <Link
                   href={link.href}
                   aria-current={isActive(link.href) ? "page" : undefined}
-                  onClick={closeWithPage}
+                  onClick={() => closeWithPage(link.href)}
                   className={`flex items-center justify-between py-4 text-[26px] font-black uppercase tracking-tight ${
                     isActive(link.href) ? "text-white" : "text-white/70"
                   }`}
@@ -102,7 +120,7 @@ export default function Navbar() {
             ))}
           </ul>
           <div className="container-site pb-10">
-            <Link href="/apply" onClick={closeWithPage} className="btn btn-primary w-full">
+            <Link href="/apply" onClick={() => closeWithPage("/apply")} className="btn btn-primary w-full">
               Join the waitlist
             </Link>
           </div>

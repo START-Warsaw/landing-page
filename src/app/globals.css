@@ -195,12 +195,38 @@ html {
 @keyframes vt-fade-in {
   from { opacity: 0; transform: translateY(12px); }
 }
-/* The open mobile menu fades out together with the outgoing page. */
+/* Navigating from the open mobile menu: the menu cross-fades straight into the new page. The old
+   page under it is hidden so it cannot show through while the menu fades (Navbar sets the flag). */
 ::view-transition-group(mobile-menu) {
   animation: none;
 }
 ::view-transition-old(mobile-menu) {
-  animation: vt-fade-out 140ms cubic-bezier(0.4, 0, 1, 1) both;
+  animation: vt-fade-out 220ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+html[data-menu-nav]::view-transition-old(.vt-page-out) {
+  animation: none;
+  opacity: 0;
+}
+
+/* Mobile menu open/close */
+.mobile-menu {
+  animation: menu-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.mobile-menu li {
+  animation: menu-item-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 35ms + 40ms);
+}
+.mobile-menu.is-closing {
+  animation: menu-out 180ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+@keyframes menu-in {
+  from { opacity: 0; }
+}
+@keyframes menu-out {
+  to { opacity: 0; }
+}
+@keyframes menu-item-in {
+  from { opacity: 0; transform: translateY(10px); }
 }
 /* The navbar is its own layer so page snapshots never paint over it mid-transition. */
 ::view-transition-group(site-nav),
@@ -212,6 +238,10 @@ html {
   opacity: 0;
 }
 @media (prefers-reduced-motion: reduce) {
+  .mobile-menu,
+  .mobile-menu li {
+    animation: none !important;
+  }
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {

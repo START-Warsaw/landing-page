@@ -1,6 +1,6 @@
 import Image from "next/image";
 import PageHero, { WIDE_IMAGE_SIZES } from "@/components/ui/PageHero";
-import warsaw from "../../../public/assets/images/warsaw-night.jpg";
+import warsaw from "../../../public/assets/images/warsaw-dusk.jpg";
 import type { Metadata } from "next";
 import SectionHeader from "@/components/ui/SectionHeader";
 import {
@@ -136,10 +136,10 @@ export default function PartnersPage() {
           <Image
             src={warsaw}
             placeholder="blur"
-            alt="Warsaw city centre at night, with the Palace of Culture and Science"
+            alt="Warsaw city centre at dusk, with the Palace of Culture and Science"
             fill
             priority
-            className="object-cover object-[50%_18%]"
+            className="object-cover object-[55%_30%]"
             sizes={WIDE_IMAGE_SIZES}
           />
         }
