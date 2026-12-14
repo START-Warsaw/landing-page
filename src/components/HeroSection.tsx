@@ -23,7 +23,7 @@ export default function HeroSection() {
   }, [current]);
 
   return (
-    <section className="relative h-screen min-h-[700px] flex flex-col items-center justify-center overflow-hidden">
+    <section className="relative h-[100svh] min-h-[600px] md:min-h-[700px] flex flex-col items-center justify-center overflow-hidden">
       {/* Background images */}
       {heroImages.map((src, i) => (
         <div
@@ -47,11 +47,11 @@ export default function HeroSection() {
 
       {/* Pink ambient blobs */}
       <div
-        className="animate-blob absolute right-[15%] top-20 h-[500px] w-[500px] rounded-full blur-[128px] pointer-events-none"
+        className="animate-blob hidden md:block absolute right-[15%] top-20 h-[500px] w-[500px] rounded-full blur-[128px] pointer-events-none"
         style={{ backgroundColor: "rgba(128,1,31,0.18)" }}
       />
       <div
-        className="animate-blob animation-delay-2000 absolute bottom-20 left-[5%] h-[500px] w-[500px] rounded-full blur-[128px] pointer-events-none"
+        className="animate-blob animation-delay-2000 hidden md:block absolute bottom-20 left-[5%] h-[500px] w-[500px] rounded-full blur-[128px] pointer-events-none"
         style={{ backgroundColor: "rgba(128,1,31,0.12)" }}
       />
 

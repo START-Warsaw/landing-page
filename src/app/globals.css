@@ -1,38 +1,8 @@
 @import "tailwindcss";
 
-/* Avenir LT Next Pro — place font files in /public/fonts/ */
-@font-face {
-  font-family: "AvenirLTNextPro";
-  src: url("/fonts/AvenirLTNextPro-Regular.woff2") format("woff2"),
-       url("/fonts/AvenirLTNextPro-Regular.woff") format("woff");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "AvenirLTNextPro";
-  src: url("/fonts/AvenirLTNextPro-Medium.woff2") format("woff2"),
-       url("/fonts/AvenirLTNextPro-Medium.woff") format("woff");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "AvenirLTNextPro";
-  src: url("/fonts/AvenirLTNextPro-Demi.woff2") format("woff2"),
-       url("/fonts/AvenirLTNextPro-Demi.woff") format("woff");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "AvenirLTNextPro";
-  src: url("/fonts/AvenirLTNextPro-Heavy.woff2") format("woff2"),
-       url("/fonts/AvenirLTNextPro-Heavy.woff") format("woff");
-  font-weight: 700 900;
-  font-style: normal;
-  font-display: swap;
-}
+/* Font: the AvenirLTNextPro web font files were never committed (every page
+   requested 6 missing files). Use the locally installed Avenir Next where it exists
+   (Apple devices) and the platform sans elsewhere. */
 
 /* Custom design tokens for START Warsaw */
 @theme {
@@ -66,7 +36,7 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: "AvenirLTNextPro", "Avenir Next", "Avenir", sans-serif;
+  font-family: "Avenir Next", "Avenir", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-weight: 500;
   overflow-x: hidden;
 }
@@ -105,9 +75,23 @@ body {
   width: max-content;
 }
 
-.marquee-track:hover,
-.marquee-track-reverse:hover {
-  animation-play-state: paused;
+.marquee-logos {
+  animation: marquee-left 40s linear infinite;
+  will-change: transform;
+}
+
+/* Pause on hover only where a real pointer exists; on touch screens :hover sticks after a tap. */
+@media (hover: hover) and (pointer: fine) {
+  .marquee-track:hover,
+  .marquee-track-reverse:hover,
+  .marquee-logos:hover {
+    animation-play-state: paused;
+  }
+}
+
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
 }
 
 @keyframes marquee-down {
@@ -139,4 +123,15 @@ body {
 
 html {
   scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track,
+  .marquee-track-reverse,
+  .marquee-logos,
+  .marquee-vertical-down,
+  .animate-blob {
+    animation: none;
+  }
 }

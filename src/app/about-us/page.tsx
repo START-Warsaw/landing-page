@@ -86,11 +86,11 @@ export default function AboutUsPage() {
         <section className="bg-navy-dark border-t border-white/5 py-24 px-6">
           <div className="max-w-[1400px] mx-auto">
             <div className="grid md:grid-cols-2 gap-6">
-              <div className="bg-navy rounded-2xl border border-white/10 p-12 lg:p-16">
+              <div className="bg-navy rounded-2xl border border-white/10 p-7 sm:p-12 lg:p-16">
                 <p className="text-pink text-[10px] uppercase tracking-[0.3em] font-semibold mb-6">
                   Mission
                 </p>
-                <h2 className="text-[clamp(36px,4vw,58px)] font-black text-white uppercase leading-tight tracking-tight mb-6">
+                <h2 className="text-[clamp(30px,4vw,58px)] font-black text-white uppercase leading-tight tracking-tight mb-6 break-words">
                   Empowering founders of tomorrow.
                 </h2>
                 <p className="text-white/55 text-[15px] leading-relaxed">
@@ -98,11 +98,11 @@ export default function AboutUsPage() {
                   member gets what is needed to build things that truly matter.
                 </p>
               </div>
-              <div className="bg-navy rounded-2xl border border-white/10 p-12 lg:p-16">
+              <div className="bg-navy rounded-2xl border border-white/10 p-7 sm:p-12 lg:p-16">
                 <p className="text-pink text-[10px] uppercase tracking-[0.3em] font-semibold mb-6">
                   Vision
                 </p>
-                <h2 className="text-[clamp(36px,4vw,58px)] font-black text-white uppercase leading-tight tracking-tight mb-6">
+                <h2 className="text-[clamp(30px,4vw,58px)] font-black text-white uppercase leading-tight tracking-tight mb-6 break-words">
                   Being the launchpad for innovation.
                 </h2>
                 <p className="text-white/55 text-[15px] leading-relaxed">

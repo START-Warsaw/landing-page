@@ -210,7 +210,7 @@ export default function PeoplePage() {
               Current Board
             </h2>
 
-            <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-3 sm:gap-4">
               {currentBoard.map((member) => (
                 <a
                   key={member.name}
@@ -220,30 +220,30 @@ export default function PeoplePage() {
                   className="group relative rounded-2xl overflow-hidden border border-white/10 bg-navy-dark hover:border-white/25 transition-colors block"
                 >
                   {/* Photo */}
-                  <div className="relative h-72 w-full overflow-hidden">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden">
                     {member.photo ? (
                       <Image
                         src={member.photo}
                         alt={member.name}
                         fill
-                        className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                        sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                        className="object-cover object-[center_20%] group-hover:scale-105 transition-transform duration-500"
+                        sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, (max-width: 1280px) 25vw, 15vw"
                       />
                     ) : (
                       <div className="h-full w-full bg-white/5 flex items-center justify-center">
                         <span className="text-white/10 text-[80px] font-black">{member.name[0]}</span>
                       </div>
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-navy-dark via-transparent to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-navy-dark to-transparent" />
                   </div>
 
                   {/* Info */}
-                  <div className="p-6 flex items-center justify-between gap-2">
+                  <div className="p-4 sm:p-5 flex items-start justify-between gap-2">
                     <div>
-                      <div className="text-white font-black text-[16px] mb-1 leading-snug">{member.name}</div>
-                      <div className="text-pink text-[10px] uppercase tracking-[0.18em] font-semibold">{member.role}</div>
+                      <div className="text-white font-black text-[14px] sm:text-[15px] mb-1 leading-snug">{member.name}</div>
+                      <div className="text-pink text-[10px] uppercase tracking-[0.14em] font-semibold leading-snug">{member.role}</div>
                     </div>
-                    <svg className="shrink-0 text-white/30 group-hover:text-white/70 transition-colors" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <svg className="shrink-0 mt-0.5 text-white/30 group-hover:text-white/70 transition-colors" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
                     </svg>
                   </div>
@@ -274,21 +274,21 @@ export default function PeoplePage() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-4">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7 gap-3 sm:gap-4">
                 {batch.members.map((m) => (
                   <a key={m.id} href={m.linkedin} target="_blank" rel="noopener noreferrer" className={`group rounded-2xl overflow-hidden border border-white/10 ${i % 2 === 0 ? "bg-navy" : "bg-navy-dark"} hover:border-white/25 transition-colors block`}>
-                    <div className="aspect-square relative overflow-hidden">
+                    <div className="aspect-[4/5] relative overflow-hidden">
                       <Image
                         src={m.photo}
                         alt={m.name}
                         fill
-                        className="object-cover object-center grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-400"
+                        className="object-cover object-[center_25%] transition-all duration-500 [@media(hover:hover)]:grayscale group-hover:grayscale-0 group-hover:scale-105"
                         sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 14vw"
                       />
                     </div>
-                    <div className="px-4 py-3 flex items-center justify-between gap-2">
-                      <p className="text-white text-[12px] font-bold leading-snug truncate">{m.name}</p>
-                      <svg className="shrink-0 text-white/30 group-hover:text-white/70 transition-colors" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                    <div className="px-3 py-3 sm:px-4 flex items-start justify-between gap-2">
+                      <p className="text-white text-[13px] font-bold leading-snug">{m.name}</p>
+                      <svg className="shrink-0 mt-0.5 text-white/30 group-hover:text-white/70 transition-colors" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
                       </svg>
                     </div>

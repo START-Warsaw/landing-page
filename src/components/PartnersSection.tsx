@@ -1,60 +1,53 @@
 import Image from "next/image";
 
-const partners: { name: string; src?: string; noFilter?: boolean; width?: number; height?: number }[] = [
-  { name: "Lovable",    src: "/assets/brands/lovable.svg" },
-  { name: "Cursor",     src: "/assets/brands/cursor.svg" },
-  { name: "OpenAI",     src: "/assets/brands/openai-white-lockup.png", width: 190, height: 52 },
-  { name: "ElevenLabs", src: "/assets/brands/elevenlabs.png", width: 250, height: 32 },
-  { name: "EWOR",       src: "/assets/brands/ewor.png", width: 170, height: 42 },
-  { name: "PKO BP",     src: "/assets/brands/PKO.svg" },
-  { name: "Coca-Cola",  src: "/assets/brands/cocacola.svg", width: 220, height: 88 },
-  { name: "WSB",        src: "/assets/brands/wsb.svg" },
+type Partner = { name: string; src: string; width: number; height: number };
+
+// width/height are the intrinsic box; the logo keeps its aspect ratio via object-contain.
+const partners: Partner[] = [
+  { name: "Lovable",    src: "/assets/brands/lovable.svg",             width: 140, height: 40 },
+  { name: "Cursor",     src: "/assets/brands/cursor.svg",              width: 150, height: 40 },
+  { name: "OpenAI",     src: "/assets/brands/openai-white-lockup.png", width: 150, height: 40 },
+  { name: "ElevenLabs", src: "/assets/brands/elevenlabs.png",          width: 190, height: 28 },
+  { name: "EWOR",       src: "/assets/brands/ewor.png",                width: 130, height: 34 },
+  { name: "PKO BP",     src: "/assets/brands/PKO.svg",                 width: 130, height: 44 },
+  { name: "Coca-Cola",  src: "/assets/brands/cocacola.svg",            width: 150, height: 52 },
+  { name: "WSB",        src: "/assets/brands/wsb.svg",                 width: 130, height: 40 },
 ];
 
-const repeated = Array(8).fill(partners).flat();
+function LogoRow({ hidden = false }: { hidden?: boolean }) {
+  return (
+    <ul
+      className="flex shrink-0 items-center gap-12 pr-12 sm:gap-20 sm:pr-20"
+      aria-hidden={hidden || undefined}
+    >
+      {partners.map((p) => (
+        <li key={p.name} className="flex h-14 shrink-0 items-center">
+          <Image
+            src={p.src}
+            alt={hidden ? "" : p.name}
+            width={p.width}
+            height={p.height}
+            className="h-auto max-h-8 w-auto max-w-[120px] object-contain opacity-60 brightness-0 invert sm:max-h-11 sm:max-w-[170px]"
+            unoptimized
+          />
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function PartnersSection() {
   return (
-    <section className="bg-navy py-20 border-t border-white/5">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 mb-14">
-        <p className="text-white/40 text-[11px] font-semibold uppercase tracking-[0.25em] text-center">
-          Supported by
-        </p>
-      </div>
+    <section className="border-t border-white/5 bg-navy py-14 sm:py-20">
+      <p className="mb-8 text-center text-[11px] font-semibold uppercase tracking-[0.25em] text-white/40 sm:mb-12">
+        Supported by
+      </p>
 
-      {/* Marquee */}
-      <div className="overflow-hidden relative">
-        <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-navy to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-navy to-transparent z-10 pointer-events-none" />
-
-        <div className="marquee-track gap-16 items-center">
-          {repeated.map((partner, i) => (
-            <div
-              key={i}
-              className="flex items-center justify-center h-20 px-10 shrink-0"
-            >
-              {partner.src ? (
-                <Image
-                  src={partner.src}
-                  alt={partner.name}
-                  width={partner.width ?? 160}
-                  height={partner.height ?? 64}
-                  className={`object-contain transition-opacity ${
-                    partner.name === "Coca-Cola" ? "max-h-20" : "max-h-14"
-                  } ${
-                    partner.noFilter
-                      ? "opacity-70 hover:opacity-100"
-                      : "filter brightness-0 invert opacity-60 hover:opacity-100"
-                  }`}
-                  unoptimized
-                />
-              ) : (
-                <span className="text-white/50 hover:text-white/90 transition-colors text-xl font-semibold tracking-wide whitespace-nowrap">
-                  {partner.name}
-                </span>
-              )}
-            </div>
-          ))}
+      {/* Two identical rows: the track moves by exactly one row (-50%), so the loop is seamless at any screen width. */}
+      <div className="marquee-mask overflow-hidden">
+        <div className="marquee-logos flex w-max">
+          <LogoRow />
+          <LogoRow hidden />
         </div>
       </div>
     </section>
