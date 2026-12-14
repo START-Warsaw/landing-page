@@ -4,28 +4,17 @@
    requested 6 missing files). Use the locally installed Avenir Next where it exists
    (Apple devices) and the platform sans elsewhere. */
 
-/* Custom design tokens for START Warsaw */
+/* START Warsaw tokens (from the December 2026 design system).
+   - navy = Stratos, the page ground.
+   - pink = Warsaw Burgundy: a FILL only (buttons, tiles). As text on navy it fails contrast (1.9:1).
+   - heat = brighter burgundy for large accents (display words, stat suffixes, bars): 3.4:1, large text only.
+   - Small text uses white at 100 / 70 / 60 percent. */
 @theme {
   --color-navy: #00002c;
   --color-navy-dark: #00001e;
-  --color-navy-mid: #000026;
   --color-pink: #80011f;
-}
-
-/* Blob animation for hero section */
-@keyframes blob {
-  0%   { transform: translate(0, 0) scale(1); }
-  33%  { transform: translate(30px, -50px) scale(1.1); }
-  66%  { transform: translate(-20px, 20px) scale(0.9); }
-  100% { transform: translate(0, 0) scale(1); }
-}
-
-.animate-blob {
-  animation: blob 8s infinite ease-in-out;
-}
-
-.animation-delay-2000 {
-  animation-delay: 2s;
+  --color-pink-hover: #9a0228;
+  --color-heat: #c4163f;
 }
 
 :root {
@@ -41,26 +30,73 @@ body {
   overflow-x: hidden;
 }
 
-/* Marquee animations */
+html {
+  scroll-behavior: smooth;
+}
+
+/* One focus style for everything interactive. */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ── Shared UI system ─────────────────────────────────────────────── */
+@layer components {
+  /* Layout */
+  .container-site {
+    @apply mx-auto w-full max-w-[1400px] px-6 lg:px-10;
+  }
+  .section {
+    @apply border-t border-white/5 py-16 sm:py-24;
+  }
+
+  /* Type */
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.25em] text-white/60;
+  }
+  .h-page {
+    @apply text-[clamp(44px,7vw,100px)] font-black uppercase leading-[0.92] tracking-tight text-white;
+  }
+  .h-section {
+    @apply text-[clamp(32px,4.5vw,60px)] font-black uppercase leading-[0.95] tracking-tight text-white;
+  }
+  .h-card {
+    @apply text-[18px] font-bold leading-snug tracking-tight text-white sm:text-[20px];
+  }
+  .lead {
+    @apply text-[16px] leading-relaxed text-white/75 sm:text-[18px];
+  }
+  .body-copy {
+    @apply text-[15px] leading-relaxed text-white/70;
+  }
+
+  /* Buttons: one shape, three tones */
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 py-3 text-center text-[12px] font-bold uppercase tracking-[0.16em] transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.98];
+  }
+  .btn-primary {
+    @apply bg-pink text-white hover:bg-pink-hover;
+  }
+  .btn-light {
+    @apply bg-white text-navy hover:bg-white/90;
+  }
+  .btn-ghost {
+    @apply border border-white/30 text-white hover:border-white/70;
+  }
+
+  /* Surfaces */
+  .card {
+    @apply rounded-2xl border border-white/10 bg-white/[0.025];
+  }
+  .icon-tile {
+    @apply grid size-12 shrink-0 place-items-center rounded-xl bg-pink/40 text-white;
+  }
+}
+
+/* ── Motion ───────────────────────────────────────────────────────── */
 @keyframes marquee-left {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
-}
-
-@keyframes marquee-right {
-  0% { transform: translateX(-50%); }
-  100% { transform: translateX(0); }
-}
-
-@keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 .marquee-track {
@@ -69,10 +105,8 @@ body {
   width: max-content;
 }
 
-.marquee-track-reverse {
-  display: flex;
-  animation: marquee-right 35s linear infinite;
-  width: max-content;
+.marquee-logos:focus-within {
+  animation-play-state: paused;
 }
 
 .marquee-logos {
@@ -83,7 +117,6 @@ body {
 /* Pause on hover only where a real pointer exists; on touch screens :hover sticks after a tap. */
 @media (hover: hover) and (pointer: fine) {
   .marquee-track:hover,
-  .marquee-track-reverse:hover,
   .marquee-logos:hover {
     animation-play-state: paused;
   }
@@ -105,11 +138,27 @@ body {
   animation: marquee-down 28s linear infinite;
 }
 
-.animate-fade-in-up {
-  animation: fade-in-up 0.7s ease forwards;
+/* Footer CTA: the brand gradient drifts very slowly, so the panel feels alive without drawing attention. */
+@keyframes footer-drift {
+  from { transform: scale(1.04) translate3d(0, 0, 0); }
+  to   { transform: scale(1.14) translate3d(-3%, 2%, 0); }
+}
+.footer-drift {
+  animation: footer-drift 22s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
-/* Scrollbar */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track,
+  .marquee-logos,
+  .marquee-vertical-down,
+  .footer-drift {
+    animation: none;
+  }
+}
+
+/* Scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -120,22 +169,6 @@ body {
   background: #ffffff22;
   border-radius: 3px;
 }
-
-html {
-  scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .marquee-track,
-  .marquee-track-reverse,
-  .marquee-logos,
-  .marquee-vertical-down,
-  .animate-blob {
-    animation: none;
-  }
-}
-
 .no-scrollbar {
   scrollbar-width: none;
 }

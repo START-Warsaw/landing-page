@@ -3,75 +3,64 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WaitlistForm from "@/components/WaitlistForm";
 import FaqAccordion from "@/components/FaqAccordion";
+import SectionHeader from "@/components/ui/SectionHeader";
 import {
   PencilLine,
   PhoneCall,
   RocketLaunch,
-  Star,
   Users,
   Lightbulb,
   Globe,
   Trophy,
 } from "@phosphor-icons/react/dist/ssr";
 
-export const metadata = { title: "Apply Now – START Warsaw" };
+export const metadata = {
+  title: "Apply – START Warsaw",
+  description: "How to join START Warsaw, what members get, and the waitlist for the next batch.",
+};
 
 const process = [
   {
     step: "01",
     Icon: PencilLine,
-    color: "#f59e0b",
-    bg: "rgba(245,158,11,0.12)",
     title: "Written Application",
     description:
-      "Fill out our application form. Tell us who you are, what drives you, and what you want to build. No CV needed — we care about mindset, not grades.",
+      "Fill out our application form. Tell us who you are, what drives you, and what you want to build. No CV needed: we care about mindset, not grades.",
   },
   {
     step: "02",
     Icon: PhoneCall,
-    color: "#6366f1",
-    bg: "rgba(99,102,241,0.12)",
     title: "Interview",
     description:
-      "A 30-minute conversation with our team. We want to get to know you — your ideas, your ambitions, and how you think. Casual but real.",
+      "A 30-minute conversation with our team. We want to get to know you: your ideas, your ambitions and how you think. Casual but real.",
   },
   {
     step: "03",
     Icon: RocketLaunch,
-    color: "#ec4899",
-    bg: "rgba(236,72,153,0.12)",
     title: "Onboarding Sprint",
     description:
-      "Welcome to START Warsaw. Your first month is an intensive sprint — build something real, meet your cohort, and find your place in the community.",
+      "Welcome to START Warsaw. Your first month is an intensive sprint: build something real, meet your cohort, and find your place in the community.",
   },
 ];
 
 const benefits = [
   {
     Icon: Users,
-    color: "#f59e0b",
-    bg: "rgba(245,158,11,0.1)",
     title: "Tight-Knit Community",
     description: "Join a small, high-quality cohort of builders, thinkers, and founders who push each other forward.",
   },
   {
     Icon: Lightbulb,
-    color: "#6366f1",
-    bg: "rgba(99,102,241,0.1)",
     title: "Real Projects",
-    description: "Work on things that matter. Every department runs live projects with visible impact — no busy work.",
+    description: "Work on things that matter. Every department runs live projects with visible impact. No busy work.",
   },
   {
     Icon: Globe,
-    color: "#22d3ee",
-    bg: "rgba(34,211,238,0.1)",
     title: "Global Network",
-    description: "Connect with the wider START network spanning 17+ countries and 4,000+ alumni and members worldwide.",
+    description: "Connect with the wider START network across 17 countries and 4,000+ members worldwide.",
   },
   {
     Icon: Trophy,
-    color: "#4ade80",
-    bg: "rgba(74,222,128,0.1)",
     title: "Exclusive Access",
     description: "VIP entry to events, investor introductions, partner perks, and opportunities you won't find elsewhere.",
   },
@@ -80,11 +69,11 @@ const benefits = [
 const faqs = [
   {
     q: "Who can apply?",
-    a: "Any student currently enrolled at a Warsaw university — regardless of faculty, year, or background. We value curiosity and drive over grades or pedigree.",
+    a: "Any student currently enrolled at a Warsaw university, regardless of faculty, year, or background. We value curiosity and drive over grades or pedigree.",
   },
   {
     q: "How competitive is the process?",
-    a: "We accept a small cohort each semester to keep the community tight and high-quality. We're not looking for a type — we're looking for people who genuinely want to build.",
+    a: "We accept a small cohort each semester to keep the community tight and high-quality. We're not looking for a type; we're looking for people who genuinely want to build.",
   },
   {
     q: "How much time does it require?",
@@ -96,7 +85,7 @@ const faqs = [
   },
   {
     q: "When is the next application window?",
-    a: "Applications for the winter 2026 cohort are now closed. The next window for the summer semester opens in early 2027. Drop your email below and we'll notify you the moment they open.",
+    a: "Applications for the winter 2026 cohort are now closed. The next window for the summer semester opens in early 2027. Join the waitlist on this page and we'll notify you the moment they open.",
   },
 ];
 
@@ -105,135 +94,67 @@ export default function ApplyPage() {
     <>
       <Navbar />
       <div className="h-[68px]" />
-
       <main className="bg-navy">
-
         {/* Hero */}
-        <section className="relative min-h-[85vh] flex items-center overflow-hidden border-b border-white/5">
+        <section className="relative flex min-h-[78svh] items-center overflow-hidden">
           <Image
             src="/assets/images/kickoff-ws2627.jpg"
-            alt="START Warsaw community"
+            alt=""
             fill
-            className="object-cover object-center"
+            className="object-cover"
             priority
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-navy/70" />
-
-          {/* Pink blob */}
-          <div
-            className="animate-blob absolute right-[10%] top-20 h-[500px] w-[500px] rounded-full blur-[128px] pointer-events-none"
-            style={{ backgroundColor: "rgba(128,1,31,0.2)" }}
-          />
-
-          <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-10 py-20 sm:py-28">
-            {/* Status badge */}
-            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/15 rounded-full px-4 py-2 mb-10">
-              <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-              <span className="text-white/80 text-[11px] font-semibold uppercase tracking-[0.2em]">
-                Applications closed · Summer semester batch opens 2027
-              </span>
-            </div>
-
-            <h1 className="text-[clamp(56px,10vw,130px)] font-black text-white uppercase leading-[0.88] tracking-tight mb-8 max-w-5xl">
-              Join Bold.<br />Stay Ahead.
-            </h1>
-            <p className="text-white/90 text-[clamp(16px,1.6vw,20px)] max-w-xl leading-relaxed font-semibold mb-12">
-              START Warsaw is selective, ambitious, and built for people who want to
-              build things that matter. Applications open every semester.
+          <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/85 to-navy/45" />
+          <div className="container-site relative z-10 py-20 sm:py-28">
+            <p className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/85 backdrop-blur-sm">
+              <span aria-hidden className="size-2 rounded-full bg-heat" />
+              Applications closed. Next batch opens in 2027
             </p>
-
-            <p className="text-white/50 text-[12px] uppercase tracking-[0.2em] font-semibold mb-4">
-              Drop your email — we&apos;ll notify you when applications open.
+            <h1 className="h-page mb-6 max-w-4xl sm:mb-8">
+              Join bold.<br />Stay ahead.
+            </h1>
+            <p className="lead mb-10 max-w-xl">
+              START Warsaw is selective, ambitious, and built for people who want to build things that
+              matter. Leave your email and we&apos;ll tell you when the next batch opens.
             </p>
             <WaitlistForm />
           </div>
         </section>
 
-        {/* Application process */}
-        <section className="border-b border-white/5 py-16 sm:py-24">
-          <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-            <div className="mb-8 sm:mb-12">
-              <p className="text-white/40 text-[11px] font-semibold uppercase tracking-[0.3em] mb-3">
-                The Process
-              </p>
-              <h2 className="text-[clamp(36px,5vw,68px)] font-black text-white uppercase leading-none tracking-tight">
-                How to Join
-              </h2>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-px bg-white/5">
+        {/* Process */}
+        <section className="section bg-navy-dark">
+          <div className="container-site">
+            <SectionHeader eyebrow="The process" title="How to join" />
+            <ol className="grid gap-3 sm:gap-4 md:grid-cols-3">
               {process.map((step) => (
-                <div key={step.step} className="bg-navy p-10 lg:p-12 flex flex-col gap-6">
+                <li key={step.step} className="card flex flex-col gap-5 p-7 sm:p-10">
                   <div className="flex items-start justify-between">
-                    <span
-                      className="w-12 h-12 flex items-center justify-center rounded-xl"
-                      style={{ backgroundColor: step.bg }}
-                    >
-                      <step.Icon size={26} weight="duotone" color={step.color} />
+                    <span className="icon-tile">
+                      <step.Icon size={24} weight="duotone" />
                     </span>
-                    <span className="text-white/10 text-[52px] font-black leading-none select-none">
-                      {step.step}
-                    </span>
+                    <span className="text-[44px] font-black leading-none text-heat">{step.step}</span>
                   </div>
-                  <h3 className="text-white font-black text-[20px] uppercase tracking-tight">
-                    {step.title}
-                  </h3>
-                  <p className="text-white/50 text-[14px] leading-relaxed">
-                    {step.description}
-                  </p>
-                </div>
+                  <h3 className="h-card">{step.title}</h3>
+                  <p className="body-copy">{step.description}</p>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
 
-        {/* What you get */}
-        <section className="bg-navy-dark border-b border-white/5 py-16 sm:py-24">
-          <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-            <div className="mb-8 sm:mb-12">
-              <p className="text-white/40 text-[11px] font-semibold uppercase tracking-[0.3em] mb-3">
-                Membership
-              </p>
-              <h2 className="text-[clamp(36px,5vw,68px)] font-black text-white uppercase leading-none tracking-tight">
-                What You Get
-              </h2>
-            </div>
-
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/5">
+        {/* Benefits */}
+        <section className="section">
+          <div className="container-site">
+            <SectionHeader eyebrow="Membership" title="What you get" />
+            <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
               {benefits.map((b) => (
-                <div key={b.title} className="bg-navy-dark p-10 flex flex-col gap-5">
-                  <span
-                    className="w-12 h-12 flex items-center justify-center rounded-xl shrink-0"
-                    style={{ backgroundColor: b.bg }}
-                  >
-                    <b.Icon size={26} weight="duotone" color={b.color} />
+                <div key={b.title} className="card flex flex-col gap-5 p-7 sm:p-8">
+                  <span className="icon-tile">
+                    <b.Icon size={24} weight="duotone" />
                   </span>
-                  <h3 className="text-white font-bold text-[17px] tracking-tight">{b.title}</h3>
-                  <p className="text-white/50 text-[13px] leading-relaxed">{b.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Stats bar */}
-        <section className="border-b border-white/5 py-16">
-          <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/5">
-              {[
-                { value: "2×", label: "Per year" },
-                { value: "39", label: "Active members" },
-                { value: "17+", label: "Countries in network" },
-                { value: "4000+", label: "Alumni worldwide" },
-              ].map((s) => (
-                <div key={s.label} className="bg-navy px-10 py-10 text-center">
-                  <div className="text-[clamp(36px,4vw,56px)] font-black text-white leading-none mb-2">
-                    {s.value}
-                  </div>
-                  <div className="text-white/40 text-[11px] uppercase tracking-[0.2em] font-semibold">
-                    {s.label}
-                  </div>
+                  <h3 className="h-card">{b.title}</h3>
+                  <p className="body-copy">{b.description}</p>
                 </div>
               ))}
             </div>
@@ -241,56 +162,30 @@ export default function ApplyPage() {
         </section>
 
         {/* FAQ */}
-        <section className="border-b border-white/5 py-16 sm:py-24">
-          <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-            <div className="max-w-3xl mb-8 sm:mb-12">
-              <p className="text-pink text-[11px] font-semibold uppercase tracking-[0.25em] mb-6">
-                FAQ
-              </p>
-              <h2 className="text-[clamp(32px,4.5vw,60px)] font-black text-white uppercase leading-tight tracking-tight">
-                Frequently Asked<br />Questions
-              </h2>
-            </div>
+        <section className="section bg-navy-dark">
+          <div className="container-site">
+            <SectionHeader eyebrow="FAQ" title={<>Frequently asked<br />questions</>} />
             <FaqAccordion faqs={faqs} />
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="relative py-20 sm:py-28 overflow-hidden">
-          <Image
-            src="/assets/images/inovo-visit.jpg"
-            alt="START Warsaw"
-            fill
-            className="object-cover object-center"
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-navy/78" />
-          <div
-            className="animate-blob absolute left-[10%] bottom-0 h-[500px] w-[500px] rounded-full blur-[128px] pointer-events-none"
-            style={{ backgroundColor: "rgba(128,1,31,0.25)" }}
-          />
-          <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-10 text-center">
-            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/15 rounded-full px-4 py-2 mb-10">
-              <Star size={14} weight="duotone" color="#f59e0b" />
-              <span className="text-white/80 text-[11px] font-semibold uppercase tracking-[0.2em]">
-                Summer semester applications open 2027
-              </span>
-            </div>
-            <h2 className="text-[clamp(40px,6vw,88px)] font-black text-white uppercase leading-[0.9] tracking-tight mb-8">
-              Ready to<br />Dare, Build,<br />Belong?
-            </h2>
-            <p className="text-white/60 text-[16px] max-w-lg mx-auto leading-relaxed mb-4">
-              Applications for this semester are closed. Drop your email and be the first to know when the next cohort opens.
-            </p>
-            <p className="text-white/40 text-[11px] uppercase tracking-[0.2em] font-semibold mb-8">
-              No spam. Just one email when applications open.
-            </p>
-            <div className="flex justify-center">
-              <WaitlistForm />
+        {/* Waitlist, repeated at the end of a long page */}
+        <section className="section">
+          <div className="container-site">
+            <div className="card flex flex-col gap-8 p-7 sm:p-12 lg:flex-row lg:items-center lg:justify-between lg:p-14">
+              <div>
+                <p className="eyebrow mb-4">Next batch</p>
+                <h2 className="h-section mb-4">Be first to know</h2>
+                <p className="body-copy max-w-md">
+                  One email when applications open. Nothing else.
+                </p>
+              </div>
+              <div className="w-full lg:max-w-md">
+                <WaitlistForm />
+              </div>
             </div>
           </div>
         </section>
-
       </main>
 
       <Footer />

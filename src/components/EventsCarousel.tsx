@@ -88,14 +88,15 @@ export default function EventsCarousel({
 
   return (
     <div>
-      <div className="mb-6 flex items-end justify-between gap-6 sm:mb-8">
-        <h2 className="text-[clamp(30px,4vw,52px)] font-black uppercase leading-none tracking-tight text-white">
-          {upcomingCount > 0 ? "Events" : "Recent events"}
-        </h2>
+      <div className="mb-8 flex items-end justify-between gap-6 sm:mb-12">
+        <div>
+          <p className="eyebrow mb-4">What we do</p>
+          <h2 className="h-section">{upcomingCount > 0 ? "Events" : "Recent events"}</h2>
+        </div>
         <div className="flex shrink-0 items-center gap-2">
           <Link
             href="/events"
-            className="mr-2 hidden text-[11px] font-bold uppercase tracking-[0.18em] text-white/60 transition-colors hover:text-white sm:inline"
+            className="mr-2 hidden text-[12px] font-bold uppercase tracking-[0.16em] text-white/70 transition-colors hover:text-white sm:inline"
           >
             All events
           </Link>
@@ -148,23 +149,22 @@ export default function EventsCarousel({
                   fill
                   sizes="(max-width: 640px) 78vw, (max-width: 1024px) 48vw, 340px"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                  unoptimized={e.cover.endsWith(".gif")}
-                />
+                                  />
                 <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-                  <span className={`rounded-md px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white ${upcoming ? "bg-pink" : "bg-navy/80 backdrop-blur-sm"}`}>
+                  <span className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white ${upcoming ? "bg-pink" : "bg-navy/80 backdrop-blur-sm"}`}>
                     {upcoming ? "Upcoming" : e.tag}
                   </span>
                   {e.membersOnly && (
-                    <span className="rounded-md bg-navy/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white/80 backdrop-blur-sm">
+                    <span className="rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] bg-navy/80 text-white backdrop-blur-sm">
                       Members
                     </span>
                   )}
                 </div>
               </div>
               <div className="pt-4">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/50">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/60">
                   {formatEventDate(e.start)}
-                  {e.venue ? ` · ${e.venue}` : ""}
+                  {e.venue ? `, ${e.venue}` : ""}
                 </p>
                 <h3 className="mt-2 line-clamp-2 text-[17px] font-bold leading-snug text-white">
                   {e.title}
@@ -183,14 +183,14 @@ export default function EventsCarousel({
       {/* Scroll position */}
       <div className="mt-6 h-px w-full bg-white/10" aria-hidden>
         <div
-          className="h-px origin-left bg-pink transition-transform duration-300 ease-out"
+          className="h-px origin-left bg-heat transition-transform duration-300 ease-out"
           style={{ transform: `scaleX(${Math.max(progress, 0.06)})` }}
         />
       </div>
 
       <Link
         href="/events"
-        className="mt-6 inline-block text-[11px] font-bold uppercase tracking-[0.18em] text-white/60 transition-colors hover:text-white sm:hidden"
+        className="mt-6 inline-flex min-h-11 items-center text-[12px] font-bold uppercase tracking-[0.16em] text-white/70 transition-colors hover:text-white sm:hidden"
       >
         All events <ArrowRight size={12} weight="bold" className="ml-1 inline -translate-y-px" />
       </Link>

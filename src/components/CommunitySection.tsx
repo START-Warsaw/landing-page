@@ -1,129 +1,94 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 
 const stats = [
-  { number: "39", suffix: "",  label: "Active Members" },
-  { number: "2026", suffix: "",  label: "Founded In" },
-  { number: "30", suffix: "+", label: "Events Per Year" },
-  { number: "54", suffix: "%",  label: "STEM" },
+  { value: "39", label: "Active members" },
+  { value: "2", label: "Batches so far" },
+  { value: "30", suffix: "+", label: "Events per year" },
+  { value: "2026", label: "Founded" },
+];
+
+const unis = [
+  { src: "/assets/unis/sgh.png", alt: "SGH Warsaw School of Economics", w: 120 },
+  { src: "/assets/unis/pw.png", alt: "Warsaw University of Technology", w: 120 },
+  { src: "/assets/unis/kozminski-white.png", alt: "Kozminski University", w: 70 },
+  { src: "/assets/unis/pjatk-mono.svg", alt: "Polish-Japanese Academy of Information Technology", w: 48 },
 ];
 
 export default function CommunitySection() {
   return (
-    <section className="bg-navy-dark border-t border-white/5">
-      {/* Team photo */}
-      <div className="relative w-full h-[420px] md:h-[500px] overflow-hidden">
-        <Image
-          src="/assets/images/inovo-visit.jpg"
-          alt="START Warsaw Community"
-          fill
-          className="object-cover object-[center_30%]"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-navy-dark" />
-      </div>
+    <section className="section bg-navy-dark">
+      <div className="container-site grid gap-12 lg:grid-cols-2 lg:gap-20">
+        {/* Story */}
+        <div>
+          <p className="eyebrow mb-4">Who we are</p>
+          <h2 className="h-section mb-8">
+            Driven by <span className="text-heat">passion.</span>
+            <br />
+            Built by students.
+          </h2>
+          <p className="body-copy mb-4">
+            With 39 active members across two batches, START Warsaw is one of Poland&apos;s leading
+            student-run entrepreneurship initiatives. Our mission is to build{" "}
+            <strong className="font-bold text-white">a community of students who dare to build, innovate, and lead.</strong>
+          </p>
+          <p className="body-copy mb-10">
+            Members host pitch nights and founder talks, work with industry partners and investors,
+            and run hands-on programs that bridge academia and entrepreneurship.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/about-us" className="btn btn-primary">
+              How we work
+              <ArrowRight size={14} weight="bold" />
+            </Link>
+            <Link href="/people" className="btn btn-ghost">
+              Meet the members
+            </Link>
+          </div>
+        </div>
 
-      {/* Content */}
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 py-20">
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-24 items-start">
-
-          {/* Left */}
-          <div>
-            <h2 className="text-[clamp(32px,4.5vw,60px)] font-black text-white uppercase leading-tight tracking-tight mb-8">
-              What Is<br />START Warsaw
-            </h2>
-            <p className="text-white/60 text-[15px] leading-relaxed mb-4">
-              With 39 active members across two batches, START Warsaw is one of
-              Poland&apos;s leading student-run entrepreneurship initiatives. Founded
-              in 2026, our mission is to build{" "}
-              <strong className="text-white font-bold">
-                a community of students who dare to build, innovate, and lead.
-              </strong>
-            </p>
-            <p className="text-white/60 text-[15px] leading-relaxed mb-10">
-              At START Warsaw,{" "}
-              <strong className="text-white font-bold">
-                aspiring and active entrepreneurs come together
-              </strong>{" "}
-              to connect, collaborate, and grow. Together with our talented members,
-              we host events such as pitch nights and founder talks, connect with
-              industry partners and investors, and run hands-on programs that bridge
-              academia with entrepreneurship.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Link
-                href="/apply"
-                className="bg-pink text-white text-[11px] font-bold tracking-[0.18em] uppercase px-8 py-3 hover:opacity-90 transition-opacity rounded-xl"
-              >
-                Apply Now
-              </Link>
-              <Link
-                href="/events"
-                className="border border-white/30 text-white text-[11px] font-bold tracking-[0.18em] uppercase px-8 py-3 hover:bg-white/10 transition-colors rounded-xl"
-              >
-                See Our Events
-              </Link>
-            </div>
+        {/* Proof */}
+        <div className="flex flex-col gap-10">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
+            <Image
+              src="/assets/images/start-summit.jpg"
+              alt="START Warsaw members at the START Summit"
+              fill
+              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
           </div>
 
-          {/* Right */}
-          <div>
-            {/* University logos */}
-            <div className="mb-10 pb-10 border-b border-white/10">
-              <p className="text-white/40 text-[10px] uppercase tracking-[0.25em] font-semibold mb-6">
-                Our Members Come From
-              </p>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 items-center justify-items-center">
-                <Image
-                  src="/assets/unis/pw.png"
-                  alt="Warsaw University of Technology"
-                  width={120}
-                  height={48}
-                  className="object-contain max-h-10 filter brightness-0 invert opacity-60 hover:opacity-100 transition-opacity"
-                />
-                <Image
-                  src="/assets/unis/sgh.png"
-                  alt="SGH Warsaw School of Economics"
-                  width={120}
-                  height={48}
-                  className="object-contain max-h-10 filter brightness-0 invert opacity-60 hover:opacity-100 transition-opacity"
-                />
-                <Image
-                  src="/assets/unis/kozmin.png"
-                  alt="Kozminski University"
-                  width={100}
-                  height={48}
-                  className="object-contain max-h-10 opacity-60 hover:opacity-100 transition-opacity"
-                />
-                <Image
-                  src="/assets/unis/pjatk.svg"
-                  alt="PJATK Polish-Japanese Academy of Information Technology"
-                  width={48}
-                  height={48}
-                  className="object-contain max-h-10 grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all"
-                  unoptimized
-                />
+          <dl className="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-4">
+            {stats.map((s) => (
+              <div key={s.label} className="flex flex-col-reverse">
+                <dt className="mt-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/60">{s.label}</dt>
+                <dd className="text-[clamp(32px,3.4vw,48px)] font-black leading-none text-white">
+                  {s.value}
+                  {s.suffix && <span className="text-heat">{s.suffix}</span>}
+                </dd>
               </div>
-            </div>
+            ))}
+          </dl>
 
-            {/* Stats 2×2 grid */}
-            <div className="grid grid-cols-2 gap-x-8 gap-y-10">
-              {stats.map((stat, i) => (
-                <div key={i}>
-                  <div className="text-[clamp(36px,4vw,60px)] font-black leading-none mb-2">
-                    <span className="text-white">{stat.number}</span>
-                    {stat.suffix && (
-                      <span className="text-pink">{stat.suffix}</span>
-                    )}
-                  </div>
-                  <div className="text-white/50 text-[11px] uppercase tracking-[0.2em] font-semibold">
-                    {stat.label}
-                  </div>
-                </div>
+          <div className="border-t border-white/10 pt-8">
+            <p className="eyebrow mb-6">Our members study at</p>
+            <ul className="grid grid-cols-2 items-center gap-x-8 gap-y-6 sm:grid-cols-4">
+              {unis.map((u) => (
+                <li key={u.src} className="flex h-12 items-center justify-center sm:justify-start">
+                  <Image
+                    src={u.src}
+                    alt={u.alt}
+                    width={u.w}
+                    height={48}
+                    unoptimized={u.src.endsWith(".svg")}
+                    className="max-h-10 w-auto object-contain opacity-70 brightness-0 invert"
+                  />
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
-
         </div>
       </div>
     </section>

@@ -1,46 +1,26 @@
 const facts = [
-  { prefix: "€", number: "3",    suffix: "B+", label: "Raised by Network Alumni" },
-  { prefix: "",  number: "23",   suffix: "+",  label: "Cities Worldwide" },
-  { prefix: "",  number: "17",   suffix: "+",  label: "Countries" },
-  { prefix: "",  number: "4000", suffix: "+",  label: "Network Members" },
+  { value: "€3B", suffix: "+", label: "Raised by network alumni" },
+  { value: "23", suffix: "", label: "Cities worldwide" },
+  { value: "17", suffix: "", label: "Countries" },
+  { value: "4,000", suffix: "+", label: "Network members" },
 ];
 
 export default function FactsSection() {
   return (
-    <section className="bg-navy border-t border-white/5 py-16 sm:py-24">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-        <p className="text-white/40 text-[11px] font-semibold uppercase tracking-[0.25em] mb-8 sm:mb-12 text-center">
-          The Facts
-        </p>
-
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
-          {facts.map((fact) => (
-            <div
-              key={fact.label}
-              className="relative overflow-hidden bg-navy rounded-2xl border border-[rgba(128,1,31,0.3)] px-4 py-8 sm:px-8 sm:py-12 flex flex-col items-center text-center"
-            >
-              {/* Pink corner accent */}
-              <div
-                className="absolute right-0 top-0 h-24 w-24 rounded-bl-[60px]"
-                style={{ backgroundColor: "rgba(128,1,31,0.12)" }}
-              />
-              <div
-                className="absolute -bottom-3 -left-3 h-16 w-16 rounded-full border-2"
-                style={{ borderColor: "rgba(128,1,31,0.3)" }}
-              />
-
-              <span className="text-[clamp(44px,5vw,72px)] font-black leading-none tracking-tight mb-3">
-                <span className="text-white">{fact.prefix}{fact.number}</span>
-                {fact.suffix && (
-                  <span className="text-pink">{fact.suffix}</span>
-                )}
-              </span>
-              <span className="text-white/50 text-[11px] uppercase tracking-[0.2em] font-semibold relative z-10">
-                {fact.label}
-              </span>
+    <section className="border-t border-white/5 bg-navy py-14 sm:py-20">
+      <div className="container-site">
+        <p className="eyebrow mb-8 text-center sm:mb-10">The START network in numbers</p>
+        <dl className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {facts.map((f) => (
+            <div key={f.label} className="card flex flex-col-reverse items-center justify-end px-4 py-8 text-center sm:px-8 sm:py-12">
+              <dt className="mt-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60">{f.label}</dt>
+              <dd className="text-[clamp(40px,5vw,72px)] font-black leading-none tracking-tight text-white">
+                {f.value}
+                {f.suffix && <span className="text-heat">{f.suffix}</span>}
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );

@@ -6,7 +6,6 @@ import FactsSection from "@/components/FactsSection";
 import CommunitySection from "@/components/CommunitySection";
 import NetworkSection from "@/components/NetworkSection";
 import UpcomingEventSection from "@/components/UpcomingEventSection";
-import AboutSection from "@/components/AboutSection";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -20,9 +19,8 @@ export default function Home() {
         <PartnersSection />
         <FactsSection />
         <CommunitySection />
-        <NetworkSection />
         <UpcomingEventSection />
-        <AboutSection />
+        <NetworkSection />
       </main>
       <Footer />
     </>

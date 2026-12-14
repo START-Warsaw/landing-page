@@ -8,24 +8,24 @@ export default function PrivacyPolicyPage() {
     <>
       <Navbar />
       <div className="h-[68px]" />
-      <main className="min-h-screen bg-navy px-6 pt-16 sm:pt-24 pb-14 sm:pb-20">
+      <main className="bg-navy px-6 pt-16 sm:pt-24 pb-14 sm:pb-20">
         <div className="max-w-[800px] mx-auto">
-          <p className="text-white/40 text-[11px] uppercase tracking-[0.3em] font-semibold mb-6">
+          <p className="eyebrow mb-5">
             Legal
           </p>
-          <h1 className="text-[clamp(40px,6vw,72px)] font-black text-white uppercase leading-none tracking-tight mb-4">
+          <h1 className="h-page mb-4">
             Privacy Policy
           </h1>
           <p className="text-white/30 text-[13px] mb-8 sm:mb-12">Last updated: March 2026</p>
 
-          <div className="space-y-12 text-white/60 text-[14px] leading-relaxed">
+          <div className="space-y-12 text-white/70 text-[15px] leading-relaxed">
 
             <section className="space-y-4">
               <h2 className="text-white text-[18px] font-bold uppercase tracking-wide">1. Introduction</h2>
               <p>
                 START Warsaw (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;) describes how it gathers and manages personal data when visitors access www.startwarsaw.org or participate in recruitment activities. The organization follows Regulation (EU) 2016/679 (GDPR) and Polish data protection requirements.
               </p>
-              <div className="border-l-2 border-pink/40 pl-5 space-y-1">
+              <div className="border-l-2 border-white/20 pl-5 space-y-1">
                 <p><span className="text-white font-semibold">Data Controller:</span> START WARSAW</p>
                 <p>Aleja Solidarności 68/121, 00-240 Warszawa, Poland</p>
                 <p><span className="text-white font-semibold">KRS:</span> 0001240393</p>
@@ -52,7 +52,7 @@ export default function PrivacyPolicyPage() {
                     "LinkedIn profile URL and optional shared links",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-3">
-                      <span className="text-pink mt-1 text-[10px]">◆</span>
+                      <span className="text-white mt-1 text-[10px]">◆</span>
                       {item}
                     </li>
                   ))}
@@ -64,12 +64,12 @@ export default function PrivacyPolicyPage() {
               </div>
 
               <div className="space-y-4">
-                <h3 className="text-white/80 font-semibold">b) Waitlist — Email Notification</h3>
+                <h3 className="text-white/80 font-semibold">b) Waitlist email notification</h3>
                 <p>Information collected through the waitlist form on www.startwarsaw.org/apply includes:</p>
                 <ul className="list-none space-y-2 pl-4">
                   {["Email address"].map((item) => (
                     <li key={item} className="flex items-start gap-3">
-                      <span className="text-pink mt-1 text-[10px]">◆</span>
+                      <span className="text-white mt-1 text-[10px]">◆</span>
                       {item}
                     </li>
                   ))}
@@ -91,7 +91,7 @@ export default function PrivacyPolicyPage() {
                     "Referring website source",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-3">
-                      <span className="text-pink mt-1 text-[10px]">◆</span>
+                      <span className="text-white mt-1 text-[10px]">◆</span>
                       {item}
                     </li>
                   ))}
@@ -129,7 +129,7 @@ export default function PrivacyPolicyPage() {
                   "File complaints with UODO (Polish supervisory authority), ul. Stawki 2, 00-193 Warszawa",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3">
-                    <span className="text-pink mt-1 text-[10px]">◆</span>
+                    <span className="text-white mt-1 text-[10px]">◆</span>
                     {item}
                   </li>
                 ))}

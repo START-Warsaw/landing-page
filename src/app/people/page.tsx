@@ -1,6 +1,15 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SectionHeader from "@/components/ui/SectionHeader";
+import PersonCard from "@/components/ui/PersonCard";
+import { board } from "@/data/board";
+
+export const metadata: Metadata = {
+  title: "People – START Warsaw",
+  description: "The board and members of START Warsaw, batch by batch.",
+};
 
 const genderSplit = [
   { label: "Male", pct: 82 },
@@ -10,8 +19,8 @@ const genderSplit = [
 const studyFields = [
   { label: "Business", pct: 41 },
   { label: "Computer Science", pct: 36 },
-  { label: "Others", pct: 13 },
   { label: "Finance", pct: 10 },
+  { label: "Others", pct: 13 },
 ];
 
 const universities = [
@@ -22,23 +31,14 @@ const universities = [
   { label: "Others", pct: 38 },
 ];
 
-function Bar({ pct, color = "bg-pink" }: { pct: number; color?: string }) {
+function Bar({ pct }: { pct: number }) {
   return (
-    <div className="flex-1 h-1.5 bg-white/10 rounded-full overflow-hidden">
-      <div className={`h-full ${color} rounded-full`} style={{ width: `${pct}%` }} />
+    <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
+      <div className="h-full rounded-full bg-heat" style={{ width: `${pct}%` }} />
     </div>
   );
 }
 
-const currentBoard = [
-  { name: "Patryk Ostern",     role: "Co-President",         dept: "Executive",    photo: "/assets/members/batch_alpha/patryk_ostern.jpg",      linkedin: "https://www.linkedin.com/in/patrykostern/" },
-  { name: "Adam Pasierski",    role: "Co-President",         dept: "Executive",    photo: "/assets/members/batch_alpha/adam_pasierski.jpg",     linkedin: "https://www.linkedin.com/in/adam-pasierski/" },
-  { name: "Jakub Tybuski",     role: "Head of FinOps",       dept: "FinOps",       photo: "/assets/members/batch_alpha/jakub_tybuski.jpg",      linkedin: "https://www.linkedin.com/in/jakub-tyburski-417245220/" },
-  { name: "Julia Nobis",       role: "Head of Events",       dept: "Events",       photo: "/assets/members/batch_alpha/julia_nobis.jpg",        linkedin: "https://www.linkedin.com/in/julia-nobis-906075294/" },
-  { name: "Tomasz Brzezinski", role: "Head of Marketing",    dept: "Marketing",    photo: "/assets/members/batch_alpha/tomasz_brzezinski.jpg",  linkedin: "https://www.linkedin.com/in/tomaszbrzezinski142/" },
-  { name: "Rem Karablin",      role: "Head of People",       dept: "HR",           photo: "/assets/members/batch_alpha/rem_karablin.jpg",       linkedin: "https://www.linkedin.com/in/rem-karablin/" },
-  { name: "Yauheni Futryn",    role: "Head of Partnerships", dept: "Partnerships", photo: "/assets/members/batch_alpha/yauheni_futryn.jpg",    linkedin: "https://www.linkedin.com/in/yauhenifutryn/" },
-];
 
 const batchAlphaMembers = [
   { id:  1, name: "Adam Pasierski",      photo: "/assets/members/batch_alpha/adam_pasierski.jpg",      linkedin: "https://www.linkedin.com/in/adam-pasierski/" },
@@ -86,218 +86,116 @@ const batchBetaMembers = [
 ];
 
 const batches = [
-  { key: "alpha", title: "Batch Alpha", subtitle: "First Generation · 20 Members",  members: batchAlphaMembers },
-  { key: "beta",  title: "Batch Beta",  subtitle: "Second Generation · 19 Members", members: batchBetaMembers },
+  { key: "alpha", title: "Batch Alpha", subtitle: "First generation, 20 members",  members: batchAlphaMembers },
+  { key: "beta",  title: "Batch Beta",  subtitle: "Second generation, 19 members", members: batchBetaMembers },
 ];
 
 
 export default function PeoplePage() {
+  const stats = [
+    { title: "Gender", items: genderSplit },
+    { title: "Study fields", items: studyFields },
+    { title: "Universities", items: universities },
+  ];
+
   return (
     <>
       <Navbar />
       <div className="h-[68px]" />
-      <main className="bg-navy text-white min-h-screen">
+      <main className="bg-navy text-white">
 
-        {/* ── Hero ── */}
-        <section className="relative pt-14 sm:pt-20 pb-0 overflow-hidden">
-          <div className="max-w-[1400px] mx-auto px-6 lg:px-10 relative z-10">
-            <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-end">
-
-              {/* Left */}
-              <div className="pb-14 sm:pb-20">
-                <p className="text-pink text-[11px] font-semibold uppercase tracking-[0.3em] mb-6">
-                  Our People
-                </p>
-                <h1 className="text-[clamp(48px,7vw,100px)] font-black text-white uppercase leading-none tracking-tight mb-10">
-                  The faces<br />behind<br />START Warsaw.
-                </h1>
-                <p className="text-white/90 text-[clamp(15px,1.4vw,18px)] leading-relaxed font-semibold">
-                  Meet the students, founders, and operators who make START Warsaw happen
-                  — batch after batch.
-                </p>
-              </div>
-
-              {/* Right — image flush to section bottom */}
-              <div className="relative h-[520px] lg:h-[680px] overflow-hidden">
-                <Image
-                  src="/assets/images/inovo-visit.jpg"
-                  alt="START Warsaw people"
-                  fill
-                  className="object-cover object-center"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  preload
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy via-transparent to-transparent" />
-              </div>
-
+        {/* Hero */}
+        <section className="overflow-hidden pt-14 sm:pt-20">
+          <div className="container-site grid items-end gap-10 lg:grid-cols-2 lg:gap-20">
+            <div className="pb-4 lg:pb-20">
+              <p className="eyebrow mb-5">Our people</p>
+              <h1 className="h-page mb-6 sm:mb-8">
+                The faces<br />behind<br />START Warsaw.
+              </h1>
+              <p className="lead max-w-xl">
+                Meet the students, founders and operators who make START Warsaw happen, batch after batch.
+              </p>
+            </div>
+            <div className="relative h-[300px] overflow-hidden rounded-2xl sm:h-[440px] lg:h-[640px] lg:rounded-b-none">
+              <Image
+                src="/assets/images/kickoff-ss26.jpg"
+                alt="START Warsaw members at a kickoff"
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                priority
+              />
             </div>
           </div>
         </section>
 
-        {/* ── Community Analytics ── */}
-        <section className="bg-navy-dark border-t border-white/5 py-14 sm:py-20 px-6">
-          <div className="max-w-[1400px] mx-auto">
-            <p className="text-pink text-[11px] font-semibold uppercase tracking-[0.3em] mb-4">
-              Community Analytics
-            </p>
-            <h2 className="text-[clamp(32px,4vw,52px)] font-black text-white uppercase leading-tight tracking-tight mb-8 sm:mb-12">
-              Who are we?
-            </h2>
-            <div className="grid md:grid-cols-3 gap-px bg-white/5">
-              {/* Gender */}
-              <div className="bg-navy-dark p-10">
-                <p className="text-white/40 text-[10px] uppercase tracking-[0.2em] font-semibold mb-8">
-                  Gender Distribution
-                </p>
-                <div className="space-y-5">
-                  {genderSplit.map((item) => (
-                    <div key={item.label}>
-                      <div className="flex justify-between mb-2">
-                        <span className="text-white text-[13px] font-semibold">{item.label}</span>
-                        <span className="text-pink text-[13px] font-bold">{item.pct}%</span>
+        {/* Community analytics */}
+        <section className="section bg-navy-dark">
+          <div className="container-site">
+            <SectionHeader eyebrow="Community" title="Who are we?" />
+            <div className="grid gap-3 sm:gap-4 md:grid-cols-3">
+              {stats.map((group) => (
+                <div key={group.title} className="card p-6 sm:p-8">
+                  <p className="eyebrow mb-6">{group.title}</p>
+                  <div className="space-y-5">
+                    {group.items.map((item) => (
+                      <div key={item.label}>
+                        <div className="mb-2 flex justify-between text-[14px]">
+                          <span className="font-semibold text-white/85">{item.label}</span>
+                          <span className="font-bold text-white">{item.pct}%</span>
+                        </div>
+                        <Bar pct={item.pct} />
                       </div>
-                      <Bar pct={item.pct} />
-                    </div>
-                  ))}
-                </div>
-              </div>
-              {/* Study Fields */}
-              <div className="bg-navy-dark p-10">
-                <p className="text-white/40 text-[10px] uppercase tracking-[0.2em] font-semibold mb-8">
-                  Top Study Fields
-                </p>
-                <div className="space-y-5">
-                  {studyFields.map((item) => (
-                    <div key={item.label}>
-                      <div className="flex justify-between mb-2">
-                        <span className="text-white text-[13px] font-semibold">{item.label}</span>
-                        <span className="text-pink text-[13px] font-bold">{item.pct}%</span>
-                      </div>
-                      <Bar pct={item.pct} />
-                    </div>
-                  ))}
-                </div>
-              </div>
-              {/* Universities */}
-              <div className="bg-navy-dark p-10">
-                <p className="text-white/40 text-[10px] uppercase tracking-[0.2em] font-semibold mb-8">
-                  Top Universities
-                </p>
-                <div className="space-y-5">
-                  {universities.map((item) => (
-                    <div key={item.label}>
-                      <div className="flex justify-between mb-2">
-                        <span className="text-white text-[13px] font-semibold">{item.label}</span>
-                        <span className="text-pink text-[13px] font-bold">{item.pct}%</span>
-                      </div>
-                      <Bar pct={item.pct} />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── Current Board ── */}
-        <section className="border-t border-white/5 py-14 sm:py-20 px-6">
-          <div className="max-w-[1400px] mx-auto">
-            <p className="text-pink text-[11px] font-semibold uppercase tracking-[0.3em] mb-4">
-              Board 25–26
-            </p>
-            <h2 className="text-[clamp(32px,4vw,52px)] font-black text-white uppercase leading-tight tracking-tight mb-8 sm:mb-12">
-              Current Board
-            </h2>
-
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-3 sm:gap-4">
-              {currentBoard.map((member) => (
-                <a
-                  key={member.name}
-                  href={member.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group relative rounded-2xl overflow-hidden border border-white/10 bg-navy-dark hover:border-white/25 transition-colors block"
-                >
-                  {/* Photo */}
-                  <div className="relative aspect-[4/5] w-full overflow-hidden">
-                    {member.photo ? (
-                      <Image
-                        src={member.photo}
-                        alt={member.name}
-                        fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, (max-width: 1280px) 25vw, 15vw"
-                      />
-                    ) : (
-                      <div className="h-full w-full bg-white/5 flex items-center justify-center">
-                        <span className="text-white/10 text-[80px] font-black">{member.name[0]}</span>
-                      </div>
-                    )}
+                    ))}
                   </div>
-
-                  {/* Info */}
-                  <div className="p-4 sm:p-5 flex items-start justify-between gap-2">
-                    <div>
-                      <div className="text-white font-black text-[14px] sm:text-[15px] mb-1 leading-snug">{member.name}</div>
-                      <div className="text-pink text-[10px] uppercase tracking-[0.14em] font-semibold leading-snug">{member.role}</div>
-                    </div>
-                    <svg className="shrink-0 mt-0.5 text-white/30 group-hover:text-white/70 transition-colors" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                    </svg>
-                  </div>
-                </a>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ── Member Batches ── */}
-        {batches.map((batch, i) => (
-          <section
-            key={batch.key}
-            className={`${i % 2 === 0 ? "bg-navy-dark" : ""} border-t border-white/5 py-14 sm:py-20 px-6`}
-          >
-            <div className="max-w-[1400px] mx-auto">
-              <div className="mb-8 sm:mb-12">
-                {i === 0 && (
-                  <p className="text-pink text-[11px] font-semibold uppercase tracking-[0.3em] mb-4">
-                    Member Batches
-                  </p>
-                )}
-                <h2 className="text-[clamp(32px,4vw,52px)] font-black text-white uppercase leading-tight tracking-tight">
-                  {batch.title}
-                </h2>
-                <p className="text-white/40 text-[13px] uppercase tracking-[0.15em] mt-2 font-semibold">
-                  {batch.subtitle}
-                </p>
-              </div>
+        {/* Board */}
+        <section className="section">
+          <div className="container-site">
+            <SectionHeader eyebrow="Leadership" title="Current board" />
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 xl:grid-cols-7">
+              {board.map((m) => (
+                <PersonCard
+                  key={m.name}
+                  name={m.name}
+                  role={m.role}
+                  photo={m.photo}
+                  linkedin={m.linkedin}
+                  sizes="(max-width: 768px) 50vw, (max-width: 1280px) 25vw, 15vw"
+                />
+              ))}
+            </div>
+          </div>
+        </section>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7 gap-3 sm:gap-4">
+        {/* Batches */}
+        {batches.map((batch, i) => (
+          <section key={batch.key} className={`section ${i % 2 === 0 ? "bg-navy-dark" : ""}`}>
+            <div className="container-site">
+              <SectionHeader
+                eyebrow={i === 0 ? "Member batches" : undefined}
+                title={batch.title}
+                lead={batch.subtitle}
+              />
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5">
                 {batch.members.map((m) => (
-                  <a key={m.id} href={m.linkedin} target="_blank" rel="noopener noreferrer" className={`group rounded-2xl overflow-hidden border border-white/10 ${i % 2 === 0 ? "bg-navy" : "bg-navy-dark"} hover:border-white/25 transition-colors block`}>
-                    <div className="aspect-[4/5] relative overflow-hidden">
-                      <Image
-                        src={m.photo}
-                        alt={m.name}
-                        fill
-                        className="object-cover transition-all duration-500 group-hover:scale-105"
-                        sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 14vw"
-                      />
-                    </div>
-                    <div className="px-3 py-3 sm:px-4 flex items-start justify-between gap-2">
-                      <p className="text-white text-[13px] font-bold leading-snug">{m.name}</p>
-                      <svg className="shrink-0 mt-0.5 text-white/30 group-hover:text-white/70 transition-colors" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                      </svg>
-                    </div>
-                  </a>
+                  <PersonCard
+                    key={m.id}
+                    name={m.name}
+                    photo={m.photo}
+                    linkedin={m.linkedin}
+                    sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 20vw"
+                  />
                 ))}
               </div>
             </div>
           </section>
         ))}
-
-
       </main>
       <Footer />
     </>

@@ -15,17 +15,27 @@ export async function joinWaitlist(
     return { success: false, error: "Please enter a valid email address." };
   }
 
+  const failed = { success: false, error: "Something went wrong. Please try again in a moment." };
+
   try {
     const body = new URLSearchParams();
     body.set(EMAIL_ENTRY_ID, email);
 
-    await fetch(GOOGLE_FORM_ACTION, {
+    const res = await fetch(GOOGLE_FORM_ACTION, {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: body.toString(),
+      redirect: "manual",
+      signal: AbortSignal.timeout(8000),
     });
-  } catch {
-    // Google Forms always returns a redirect — treat any response as success
+    // Google Forms answers 200 (or a 3xx redirect to its confirmation page) when the response is recorded.
+    if (res.status >= 400) {
+      console.error("Waitlist submission rejected", res.status);
+      return failed;
+    }
+  } catch (err) {
+    console.error("Waitlist submission failed", err);
+    return failed;
   }
 
   return { success: true };

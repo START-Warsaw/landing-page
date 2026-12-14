@@ -1,26 +1,24 @@
-"use client";
-
 import Link from "next/link";
 
-const message =
-  "Applications are now closed. Join the waitlist to be notified when the next batch opens";
+const message = "Applications are closed. Join the waitlist for the next batch";
 
 export default function AnnouncementBanner() {
-  const items = Array(12).fill(message);
+  const items = Array(10).fill(message);
 
   return (
     <Link
       href="/apply"
-      className="bg-pink py-2 overflow-hidden z-30 relative block transition-colors duration-200 hover:bg-[#a0012a] cursor-pointer"
+      aria-label={message}
+      className="relative z-30 block overflow-hidden bg-pink py-2.5 transition-colors duration-200 hover:bg-pink-hover"
     >
-      <div className="marquee-track">
+      <div className="marquee-track" aria-hidden>
         {items.map((text, i) => (
           <span
             key={i}
-            className="text-white text-[11px] font-semibold uppercase tracking-[0.15em] whitespace-nowrap flex items-center"
+            className="flex items-center whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.15em] text-white"
           >
             {text}
-            <span className="mx-6 text-white/50">◆</span>
+            <span className="mx-6 size-1 rounded-full bg-white/50" />
           </span>
         ))}
       </div>

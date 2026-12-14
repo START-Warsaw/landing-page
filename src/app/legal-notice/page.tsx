@@ -8,20 +8,20 @@ export default function LegalNoticePage() {
     <>
       <Navbar />
       <div className="h-[68px]" />
-      <main className="min-h-screen bg-navy px-6 pt-16 sm:pt-24 pb-14 sm:pb-20">
+      <main className="bg-navy px-6 pt-16 sm:pt-24 pb-14 sm:pb-20">
         <div className="max-w-[800px] mx-auto">
-          <p className="text-white/40 text-[11px] uppercase tracking-[0.3em] font-semibold mb-6">
+          <p className="eyebrow mb-5">
             Legal
           </p>
-          <h1 className="text-[clamp(40px,6vw,72px)] font-black text-white uppercase leading-none tracking-tight mb-8 sm:mb-12">
+          <h1 className="h-page mb-8 sm:mb-12">
             Legal Notice
           </h1>
 
-          <div className="space-y-12 text-white/60 text-[14px] leading-relaxed">
+          <div className="space-y-12 text-white/70 text-[15px] leading-relaxed">
 
             <section className="space-y-4">
               <h2 className="text-white text-[18px] font-bold uppercase tracking-wide">Entity Information</h2>
-              <div className="border-l-2 border-pink/40 pl-5 space-y-2">
+              <div className="border-l-2 border-white/20 pl-5 space-y-2">
                 <p><span className="text-white font-semibold">Organization:</span> START WARSAW</p>
                 <p><span className="text-white font-semibold">Legal Structure:</span> Foundation (fundacja)</p>
                 <p><span className="text-white font-semibold">Address:</span> Aleja Solidarności 68/121, 00-240 Warszawa, Poland</p>
@@ -42,10 +42,10 @@ export default function LegalNoticePage() {
                   { name: "Jakub Tyburski", role: "Vice-President" },
                 ].map((member) => (
                   <li key={member.name} className="flex items-start gap-3">
-                    <span className="text-pink mt-1 text-[10px]">◆</span>
+                    <span className="text-white mt-1 text-[10px]">◆</span>
                     <span>
                       <span className="text-white font-semibold">{member.name}</span>
-                      {" — "}{member.role}
+                      {", "}{member.role}
                     </span>
                   </li>
                 ))}
@@ -77,7 +77,7 @@ export default function LegalNoticePage() {
               <h2 className="text-white text-[18px] font-bold uppercase tracking-wide">Privacy Compliance</h2>
               <p>
                 Personal data processing follows GDPR and Polish data protection regulations. For full details, please refer to our{" "}
-                <a href="/privacy-policy" className="text-white hover:text-pink transition-colors underline underline-offset-4">
+                <a href="/privacy-policy" className="text-white hover:text-white transition-colors underline underline-offset-4">
                   Privacy Policy
                 </a>.
               </p>

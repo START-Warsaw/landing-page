@@ -38,7 +38,7 @@ export const events: StartEvent[] = [
     venue: "The Heart, Warsaw",
     tag: "Demo Day",
     summary: "Six teams of new members demo the products they built in three weeks of START Sprint.",
-    cover: "https://images.lumacdn.com/uploads/5v/fd241e09-ebdd-4414-ae60-afc12263d7de.gif",
+    cover: "/assets/events/start-sprint-demo-day.jpg",
     lumaUrl: "https://luma.com/xdkvlxu7",
   },
   {

@@ -2,10 +2,14 @@ import Image from "next/image";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SectionHeader from "@/components/ui/SectionHeader";
 import EventsCarousel from "@/components/EventsCarousel";
 import { formatEventDate, splitEvents } from "@/data/events";
 
-export const metadata = { title: "Events – START Warsaw" };
+export const metadata = {
+  title: "Events – START Warsaw",
+  description: "Hackathons, demo days, startup visits and build nights by START Warsaw.",
+};
 
 const LUMA_CALENDAR = "https://luma.com/startwarsaw";
 
@@ -13,28 +17,28 @@ export default function EventsPage() {
   const { upcoming, past } = splitEvents();
 
   return (
-    <div className="bg-navy min-h-screen">
+    <div className="bg-navy">
       <Navbar />
       <div className="h-[68px]" />
+      <main>
 
       {/* Hero */}
-      <section className="border-b border-white/5 pt-16 pb-12 sm:pt-24 sm:pb-16">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
-          <h1 className="text-[clamp(44px,7vw,96px)] font-black text-white uppercase leading-[0.95] tracking-tight">
-            Where the<br />community meets
-          </h1>
+      <section className="pb-12 pt-14 sm:pb-16 sm:pt-20">
+        <div className="container-site grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <div>
-            <p className="text-white/65 text-[16px] leading-relaxed max-w-md mb-6">
-              Hackathons, demo days, startup visits and late build nights. Every public
-              event goes up on our Luma calendar first.
+            <p className="eyebrow mb-5">Events</p>
+            <h1 className="h-page">
+              Where the<br />community meets
+            </h1>
+          </div>
+          <div>
+            <p className="lead mb-8 max-w-md">
+              Hackathons, demo days, startup visits and late build nights. Every public event goes up
+              on our Luma calendar first.
             </p>
-            <a
-              href={LUMA_CALENDAR}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-white text-navy px-7 py-3.5 text-[11px] font-bold uppercase tracking-[0.18em] hover:bg-white/90 transition-colors rounded-xl"
-            >
-              Follow on Luma <ArrowUpRight size={14} weight="bold" />
+            <a href={LUMA_CALENDAR} target="_blank" rel="noopener noreferrer" className="btn btn-light">
+              Follow on Luma
+              <ArrowUpRight size={14} weight="bold" />
             </a>
           </div>
         </div>
@@ -42,19 +46,17 @@ export default function EventsPage() {
 
       {/* Upcoming */}
       {upcoming.length > 0 && (
-        <section className="overflow-hidden py-14 sm:py-20 border-b border-white/5">
-          <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <section className="section overflow-hidden">
+          <div className="container-site">
             <EventsCarousel events={upcoming} upcomingCount={upcoming.length} />
           </div>
         </section>
       )}
 
       {/* Past */}
-      <section className="py-14 sm:py-20">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-          <h2 className="text-[clamp(30px,4vw,52px)] font-black text-white uppercase leading-none tracking-tight mb-8 sm:mb-10">
-            Past events
-          </h2>
+      <section className="section bg-navy-dark">
+        <div className="container-site">
+          <SectionHeader eyebrow="Archive" title="Past events" />
 
           <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4">
             {past.map((event) => (
@@ -72,19 +74,18 @@ export default function EventsPage() {
                     fill
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 340px"
-                    unoptimized={event.cover.endsWith(".gif")}
-                  />
-                  <span className="absolute left-3 top-3 rounded-md bg-navy/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-sm">
+                                      />
+                  <span className="absolute left-3 top-3 rounded-full bg-navy/80 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-sm">
                     {event.tag}
                   </span>
                 </div>
-                <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/50">
+                <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">
                   {formatEventDate(event.start)}
                 </p>
                 <h3 className="mt-1.5 text-[15px] sm:text-[17px] font-bold leading-snug text-white">
                   {event.title}
                 </h3>
-                <p className="mt-1.5 hidden text-[13px] leading-relaxed text-white/55 sm:block">
+                <p className="mt-1.5 hidden text-[14px] leading-relaxed text-white/65 sm:block">
                   {event.summary}
                 </p>
               </a>
@@ -93,6 +94,7 @@ export default function EventsPage() {
         </div>
       </section>
 
+      </main>
 
       <Footer />
     </div>
