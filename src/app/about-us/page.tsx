@@ -20,7 +20,7 @@ const journey = [
   { step: "03", title: "Pick Department", intro: "Develop yourself and shape START Warsaw. What happens here depends on what you do.",
     bullets: ["Choose one of our departments", "Work on real projects with visible impact", "Learn startup skills in practice", "Initiate new formats"] },
   { step: "04", title: "Active Member", intro: "Enjoy the benefits of START and expand your network with exclusive opportunities.",
-    bullets: ["Active for at least 2 semesters", "1 semester break allowed (e.g. Erasmus)", "Join events, speaker nights, and workshops", "Join the START network of 600+ active members", "Find co-founders within the community"] },
+    bullets: ["Active for at least 2 semesters", "1 semester break allowed (e.g. Erasmus)", "Join events, speaker nights, and workshops", "Join a START network of 2,600+ members and alumni", "Find co-founders within the community"] },
   { step: "05", title: "Alumni", intro: "Stay part of the network for life and give back to the next generation.",
     bullets: ["Mentor incoming members", "Access the global START alumni network", "Stay connected to Warsaw's startup scene"] },
 ];
@@ -64,7 +64,7 @@ export default function AboutUsPage() {
             <div className="relative h-[300px] overflow-hidden rounded-2xl sm:h-[440px] lg:h-[640px] lg:rounded-b-none">
               <Image
                 src={kickoffWs}
-            placeholder="blur"
+                placeholder="blur"
                 alt="START Warsaw members at the winter semester kickoff"
                 fill
                 className="object-cover"

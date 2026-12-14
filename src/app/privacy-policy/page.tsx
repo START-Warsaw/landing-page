@@ -12,7 +12,7 @@ export default function PrivacyPolicyPage() {
           <h1 className="h-page mb-4">
             Privacy Policy
           </h1>
-          <p className="text-white/30 text-[13px] mb-8 sm:mb-12">Last updated: March 2026</p>
+          <p className="text-white/30 text-[13px] mb-8 sm:mb-12">Last updated: December 2026</p>
 
           <div className="space-y-12 text-white/70 text-[15px] leading-relaxed">
 
@@ -75,33 +75,12 @@ export default function PrivacyPolicyPage() {
                 <p><span className="text-white/80 font-semibold">Retention:</span> Data is retained until the notification is sent or until consent is withdrawn, whichever occurs sooner.</p>
                 <p><span className="text-white/80 font-semibold">Third-party processor:</span> Google LLC processes submitted data via Google Forms and Google Sheets, subject to Google&apos;s privacy policy.</p>
               </div>
-
-              <div className="space-y-4">
-                <h3 className="text-white/80 font-semibold">c) Website Analytics</h3>
-                <p>Google Analytics 4 collects:</p>
-                <ul className="list-none space-y-2 pl-4">
-                  {[
-                    "Anonymised IP address",
-                    "Browser and device information",
-                    "Pages visited and duration",
-                    "Referring website source",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-3">
-                      <span className="text-white mt-1 text-[10px]">◆</span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <p><span className="text-white/80 font-semibold">Purpose:</span> Website performance and content enhancement.</p>
-                <p><span className="text-white/80 font-semibold">Legal basis:</span> Consent obtained through cookie banner.</p>
-                <p><span className="text-white/80 font-semibold">Retention:</span> Analytics data remains for 14 months by default.</p>
-              </div>
             </section>
 
             <section className="space-y-4">
               <h2 className="text-white text-[18px] font-bold uppercase tracking-wide">3. Cookies</h2>
               <p>
-                The organization uses cookies exclusively for Google Analytics purposes. Users may manage consent preferences through browser settings or by contacting contact@startwarsaw.org. We do not use any tracking, advertising, or profiling cookies.
+                This website does not use analytics, advertising, tracking or profiling cookies. If that changes, we will update this policy before any such cookies are set. Questions can be sent to contact@startwarsaw.org.
               </p>
             </section>
 

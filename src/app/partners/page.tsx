@@ -1,5 +1,5 @@
 import Image from "next/image";
-import skyline from "../../../public/assets/images/warsaw-skyline.jpg";
+import warsaw from "../../../public/assets/images/warsaw-day.jpg";
 import type { Metadata } from "next";
 import SectionHeader from "@/components/ui/SectionHeader";
 import {
@@ -102,137 +102,161 @@ const faqs = [
   },
 ];
 
+const proof = [
+  { value: "2,600+", label: "START network members and alumni" },
+  { value: "23", label: "Cities in the network" },
+  { value: "30+", label: "Events per year in Warsaw" },
+  { value: "39", label: "Active members in Warsaw" },
+];
+
+const CONTACT = "mailto:board@startwarsaw.org";
+
 export default function PartnersPage() {
   return (
-    <>
-
-      <main className="bg-navy">
-        {/* Hero */}
-        <section className="relative overflow-hidden py-20 sm:py-28">
-          <Image
-            src={skyline}
-            placeholder="blur"
-            alt=""
-            fill
-            className="object-cover"
-            priority
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/85 to-navy/50" />
-          <div className="container-site relative z-10">
-            <p className="eyebrow mb-5">Partnerships</p>
-            <h1 className="h-page mb-6 max-w-4xl sm:mb-8">Partner with<br />START Warsaw</h1>
-            <p className="lead mb-10 max-w-2xl">
-              Work with Warsaw&apos;s leading student entrepreneurship community and meet the founders,
-              engineers and operators of the next generation.
-            </p>
-            <a href="mailto:board@startwarsaw.org" className="btn btn-primary">
-              Get in touch
-              <ArrowUpRight size={14} weight="bold" />
-            </a>
-          </div>
-        </section>
-
-        {/* Logos */}
-        <section className="section bg-navy-dark">
-          <div className="container-site">
-            <SectionHeader eyebrow="Selected partners" title={<>Organisations<br />that back us</>} />
-          </div>
-          <LogoMarquee />
-        </section>
-
-        {/* Why partner */}
-        <section className="section">
-          <div className="container-site">
-            <SectionHeader
-              eyebrow="Why START"
-              title={<>Why partner<br />with us</>}
-              lead="A practical partnership model built around academic excellence, thought leadership, branding and strong network effects in Warsaw."
-            />
-            <div className="grid gap-3 sm:gap-4 md:grid-cols-2">
-              {whyPillars.map((pillar) => (
-                <div key={pillar.title} className="card flex flex-col gap-5 p-7 sm:p-10">
-                  <span className="icon-tile">
-                    <pillar.Icon size={24} weight="duotone" />
-                  </span>
-                  <h3 className="h-card">{pillar.title}</h3>
-                  <p className="body-copy">{pillar.description}</p>
-                </div>
-              ))}
+    <main className="bg-navy">
+      {/* Hero: statement, then the city as a wide framed photo, then proof */}
+      <section className="pb-16 pt-14 sm:pb-20 sm:pt-20">
+        <div className="container-site">
+          <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+            <div>
+              <p className="eyebrow mb-5">Partnerships</p>
+              <h1 className="h-page">Partner with<br />START Warsaw</h1>
+            </div>
+            <div>
+              <p className="lead mb-8 max-w-md">
+                Work with Warsaw&apos;s leading student entrepreneurship community and meet the founders,
+                engineers and operators of the next generation.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <a href={CONTACT} className="btn btn-primary">
+                  Get in touch
+                  <ArrowUpRight size={14} weight="bold" />
+                </a>
+                <a href="#formats" className="btn btn-ghost">
+                  See formats
+                </a>
+              </div>
             </div>
           </div>
-        </section>
 
-        {/* Collaboration options */}
-        <section className="section bg-navy-dark">
-          <div className="container-site">
+          <div className="relative mt-10 aspect-[4/3] overflow-hidden rounded-2xl sm:mt-14 sm:aspect-[2/1] lg:aspect-[21/8]">
+            <Image
+              src={warsaw}
+              placeholder="blur"
+              alt="Warsaw city centre skyline by day"
+              fill
+              priority
+              className="object-cover object-[60%_50%]"
+              sizes="(max-width: 1400px) 100vw, 1320px"
+            />
+          </div>
+
+          <dl className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {proof.map((item) => (
+              <div key={item.label} className="card flex flex-col-reverse gap-2 p-5 sm:p-6">
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/60">{item.label}</dt>
+                <dd className="text-[32px] font-black leading-none text-white sm:text-[40px]">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* Logos: a compact band, not a full section */}
+      <section className="border-t border-white/5 bg-navy-dark py-10 sm:py-14">
+        <p className="eyebrow container-site mb-6 sm:mb-8">Backed by</p>
+        <LogoMarquee />
+      </section>
+
+      {/* Why partner */}
+      <section className="section">
+        <div className="container-site">
+          <SectionHeader
+            eyebrow="Why START"
+            title={<>Why partner<br />with us</>}
+            lead="A practical partnership model built around academic excellence, thought leadership, branding and strong network effects in Warsaw."
+          />
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+            {whyPillars.map((pillar) => (
+              <div key={pillar.title} className="card flex flex-col gap-4 p-6 sm:p-7">
+                <span className="icon-tile">
+                  <pillar.Icon size={24} weight="duotone" />
+                </span>
+                <h3 className="h-card">{pillar.title}</h3>
+                <p className="body-copy">{pillar.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Formats */}
+      <section id="formats" className="section scroll-mt-20 bg-navy-dark">
+        <div className="container-site grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+          <div className="lg:sticky lg:top-28 lg:self-start">
             <SectionHeader
+              className="mb-0! sm:mb-0!"
               eyebrow="Collaboration"
               title={<>What partners<br />can do with us</>}
               lead="Several ways to engage with our community, from one evening to a full year."
             />
-            <div className="grid gap-3 sm:gap-4 md:grid-cols-2">
-              {collaborationOptions.map((opt) => (
-                <div key={opt.title} className="card flex flex-col gap-5 p-7 sm:p-10">
-                  <div className="flex items-start justify-between">
-                    <span className="icon-tile">
-                      <opt.Icon size={24} weight="duotone" />
-                    </span>
-                    <span className="text-[13px] font-bold tracking-[0.2em] text-white/40">{opt.num}</span>
-                  </div>
-                  <h3 className="h-card">{opt.title}</h3>
-                  <p className="body-copy">{opt.description}</p>
-                </div>
-              ))}
-            </div>
           </div>
-        </section>
+          <ol className="divide-y divide-white/10 border-y border-white/10">
+            {collaborationOptions.map((opt) => (
+              <li key={opt.title} className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 py-7 sm:gap-x-8 sm:py-9">
+                <span className="icon-tile row-span-2">
+                  <opt.Icon size={24} weight="duotone" />
+                </span>
+                <h3 className="h-card flex items-baseline gap-3">
+                  <span className="text-[13px] font-bold tracking-[0.2em] text-heat">{opt.num}</span>
+                  {opt.title}
+                </h3>
+                <p className="body-copy max-w-xl">{opt.description}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-        {/* Contact */}
-        <section className="section">
-          <div className="container-site">
-            <div className="card grid items-center gap-8 p-7 sm:p-12 lg:grid-cols-[1.3fr_1fr] lg:p-14">
-              <div>
-                <p className="eyebrow mb-4">Get in touch</p>
-                <h2 className="h-section mb-5">Let&apos;s build<br />something together</h2>
-                <p className="body-copy max-w-lg">
-                  Tell us what you want to achieve and we&apos;ll propose the right format, from a single
-                  workshop to a semester-long partnership.
-                </p>
-              </div>
-              <div className="flex items-center gap-5 lg:justify-end">
-                <div className="relative size-20 shrink-0 overflow-hidden rounded-full sm:size-24">
-                  <Image
-                    src="/assets/members/batch_alpha/yauheni_futryn.jpg"
-                    alt="Yauheni Futryn"
-                    fill
-                    className="object-cover"
-                    sizes="96px"
-                  />
-                </div>
-                <div>
-                  <p className="text-[18px] font-bold text-white">Yauheni Futryn</p>
-                  <p className="mb-4 mt-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/60">
-                    Head of Partnerships
-                  </p>
-                  <a href="mailto:board@startwarsaw.org" className="btn btn-primary">
-                    Email us
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section className="section bg-navy-dark">
-          <div className="container-site">
+      {/* FAQ with the contact pinned beside it */}
+      <section className="section">
+        <div className="container-site grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
+          <div>
             <SectionHeader eyebrow="FAQ" title={<>Frequently asked<br />questions</>} />
             <FaqAccordion faqs={faqs} />
           </div>
-        </section>
-      </main>
-
-    </>
+          <aside className="lg:sticky lg:top-28 lg:self-start">
+            <div className="card p-7 sm:p-8">
+              <p className="eyebrow mb-5">Get in touch</p>
+              <div className="mb-6 flex items-center gap-4">
+                <div className="relative size-16 shrink-0 overflow-hidden rounded-full">
+                  <Image
+                    src="/assets/members/batch_alpha/yauheni_futryn.jpg"
+                    alt=""
+                    fill
+                    className="object-cover"
+                    sizes="64px"
+                  />
+                </div>
+                <div>
+                  <p className="text-[17px] font-bold text-white">Yauheni Futryn</p>
+                  <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/60">
+                    Head of Partnerships
+                  </p>
+                </div>
+              </div>
+              <p className="body-copy mb-7">
+                Tell us what you want to achieve and we&apos;ll propose the right format, from a single
+                workshop to a semester-long partnership.
+              </p>
+              <a href={CONTACT} className="btn btn-primary w-full">
+                Email us
+                <ArrowUpRight size={14} weight="bold" />
+              </a>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
   );
 }

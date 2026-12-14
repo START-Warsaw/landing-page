@@ -1,8 +1,8 @@
 const facts = [
   { value: "€3B", suffix: "+", label: "Raised by network alumni" },
-  { value: "22", suffix: "", label: "Cities worldwide" },
+  { value: "23", suffix: "", label: "Cities worldwide" },
   { value: "17", suffix: "", label: "Countries" },
-  { value: "2,000", suffix: "+", label: "Network alumni" },
+  { value: "2,600", suffix: "+", label: "Members and alumni" },
 ];
 
 export default function FactsSection() {

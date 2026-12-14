@@ -54,7 +54,7 @@ export default function CommunitySection() {
           <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
             <Image
               src={summit}
-            placeholder="blur"
+              placeholder="blur"
               alt="START Warsaw members at the START Summit"
               fill
               className="object-cover"

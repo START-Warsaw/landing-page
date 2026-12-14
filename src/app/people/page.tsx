@@ -116,7 +116,7 @@ export default function PeoplePage() {
             <div className="relative h-[300px] overflow-hidden rounded-2xl sm:h-[440px] lg:h-[640px] lg:rounded-b-none">
               <Image
                 src={kickoffSs}
-            placeholder="blur"
+                placeholder="blur"
                 alt="START Warsaw members at a kickoff"
                 fill
                 className="object-cover"

@@ -1,6 +1,7 @@
-// Mirrors the chapter list on startglobal.org/start-network/chapters (22 chapters, checked 2026-12-14).
+// 23 chapters per startglobal.org (homepage) and the START Warsaw board. The chapters page lists 22;
+// Innsbruck appears only in the homepage network strip. Checked 2026-12-14.
 const cities = [
-  "St. Gallen", "Berlin", "Barcelona", "Bogotá", "Hamburg", "Helsinki",
+  "St. Gallen", "Berlin", "Barcelona", "Bogotá", "Hamburg", "Helsinki", "Innsbruck",
   "Lausanne", "Lima", "Lisbon", "London", "Maastricht", "Mexico City",
   "Milan", "Munich", "Nuremberg", "Paris", "Quito", "São Paulo",
   "Stuttgart", "Vaduz", "Vienna", "Warsaw",
@@ -9,7 +10,7 @@ const cities = [
 const networkStats = [
   { value: String(cities.length), label: "Cities" },
   { value: "17", label: "Countries" },
-  { value: "600+", label: "Active members" },
+  { value: "2,600+", label: "Members and alumni" },
 ];
 
 function CityList({ hidden = false }: { hidden?: boolean }) {

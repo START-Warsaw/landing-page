@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
+    // Optimised images are keyed by source content, so they can be cached for a month.
+    minimumCacheTTL: 2678400,
     remotePatterns: [
       { protocol: "https", hostname: "www.startwarsaw.org" },
       { protocol: "https", hostname: "ndb.startwarsaw.org" },
