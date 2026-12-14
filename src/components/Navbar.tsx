@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { startTransition, useEffect, useState } from "react";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -16,6 +16,10 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+
+  // Close inside the navigation's transition, so the menu stays up until the new page is ready and
+  // then fades out with the page change instead of flashing the old page first.
+  const closeWithPage = () => startTransition(() => setMenuOpen(false));
 
   // Close on Escape and lock page scroll while the mobile menu is open.
   useEffect(() => {
@@ -76,14 +80,17 @@ export default function Navbar() {
       </div>
 
       {menuOpen && (
-        <div id="mobile-menu" className="h-[calc(100svh-68px)] overflow-y-auto border-t border-white/10 bg-navy lg:hidden">
+        <div
+          id="mobile-menu"
+          className="absolute inset-x-0 top-full h-[calc(100svh-68px)] overflow-y-auto border-t border-white/10 bg-navy [view-transition-name:mobile-menu] lg:hidden"
+        >
           <ul className="container-site py-6">
             {navLinks.map((link) => (
               <li key={link.href} className="border-b border-white/10">
                 <Link
                   href={link.href}
                   aria-current={isActive(link.href) ? "page" : undefined}
-                  onClick={() => setMenuOpen(false)}
+                  onClick={closeWithPage}
                   className={`flex items-center justify-between py-4 text-[26px] font-black uppercase tracking-tight ${
                     isActive(link.href) ? "text-white" : "text-white/70"
                   }`}
@@ -95,7 +102,7 @@ export default function Navbar() {
             ))}
           </ul>
           <div className="container-site pb-10">
-            <Link href="/apply" onClick={() => setMenuOpen(false)} className="btn btn-primary w-full">
+            <Link href="/apply" onClick={closeWithPage} className="btn btn-primary w-full">
               Join the waitlist
             </Link>
           </div>
