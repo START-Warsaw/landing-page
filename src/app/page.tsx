@@ -1,4 +1,3 @@
-import AnnouncementBanner from "@/components/AnnouncementBanner";
 import HeroSection from "@/components/HeroSection";
 import PartnersSection from "@/components/PartnersSection";
 import FactsSection from "@/components/FactsSection";
@@ -9,7 +8,6 @@ import UpcomingEventSection from "@/components/UpcomingEventSection";
 export default function Home() {
   return (
     <>
-      <AnnouncementBanner />
       <main>
         <HeroSection />
         <PartnersSection />

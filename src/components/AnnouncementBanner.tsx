@@ -9,7 +9,7 @@ export default function AnnouncementBanner() {
     <Link
       href="/apply"
       aria-label={message}
-      className="relative z-30 block overflow-hidden bg-pink py-2.5 transition-colors duration-200 hover:bg-pink-hover"
+      className="relative z-30 flex h-9 items-center overflow-hidden bg-pink transition-colors duration-200 hover:bg-pink-hover"
     >
       <div className="marquee-track" aria-hidden>
         {items.map((text, i) => (

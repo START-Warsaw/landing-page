@@ -1,6 +1,6 @@
 import Image from "next/image";
 import PageHero, { WIDE_IMAGE_SIZES } from "@/components/ui/PageHero";
-import warsaw from "../../../public/assets/images/warsaw-day.jpg";
+import warsaw from "../../../public/assets/images/warsaw-night.jpg";
 import type { Metadata } from "next";
 import SectionHeader from "@/components/ui/SectionHeader";
 import {
@@ -136,10 +136,10 @@ export default function PartnersPage() {
           <Image
             src={warsaw}
             placeholder="blur"
-            alt="Warsaw city centre skyline by day"
+            alt="Warsaw city centre at night, with the Palace of Culture and Science"
             fill
             priority
-            className="object-cover object-[60%_50%]"
+            className="object-cover object-[50%_18%]"
             sizes={WIDE_IMAGE_SIZES}
           />
         }
@@ -250,25 +250,6 @@ export default function PartnersPage() {
                 Tell us what you want to achieve and we&apos;ll propose the right format, from a single
                 workshop to a semester-long partnership.
               </p>
-              {/* Desktop only: on a phone you are already holding the device you would scan with */}
-              <a
-                href={LINKEDIN}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group mb-7 hidden items-center gap-5 rounded-xl border border-white/10 p-3 transition-colors hover:border-white/25 lg:flex"
-              >
-                <Image
-                  src="/assets/qr-linkedin-yauheni.svg"
-                  alt="QR code linking to Yauheni Futryn on LinkedIn"
-                  width={96}
-                  height={96}
-                  unoptimized
-                  className="size-24 shrink-0 rounded-lg"
-                />
-                <span className="text-[13px] font-semibold leading-snug text-white/70 group-hover:text-white">
-                  Scan to connect on LinkedIn
-                </span>
-              </a>
               <a href={CONTACT} className="btn btn-primary w-full">
                 Email us
                 <ArrowUpRight size={14} weight="bold" />

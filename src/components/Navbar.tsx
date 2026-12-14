@@ -30,7 +30,7 @@ export default function Navbar() {
   }, [menuOpen]);
 
   return (
-    <nav className="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-navy/95 backdrop-blur-md" aria-label="Main">
+    <nav className="fixed inset-x-0 top-0 z-40 [view-transition-name:site-nav] border-b border-white/10 bg-navy/95 backdrop-blur-md" aria-label="Main">
       <div className="container-site flex h-[68px] items-center justify-between">
         <Link href="/" className="shrink-0" aria-label="START Warsaw home">
           {/* eslint-disable-next-line @next/next/no-img-element */}

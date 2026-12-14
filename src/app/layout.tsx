@@ -3,7 +3,8 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import RouteImagePrefetch from "@/components/RouteImagePrefetch";
-import HistoryFade from "@/components/HistoryFade";
+import AnnouncementBanner from "@/components/AnnouncementBanner";
+import PageTransitions from "@/components/PageTransitions";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.startwarsaw.org"),
@@ -28,10 +29,15 @@ export default function RootLayout({
       <body className="bg-navy text-white antialiased overflow-x-hidden">
         {/* Shared chrome lives in the layout so it persists across navigations instead of remounting. */}
         <Navbar />
+        {/* Clears the fixed navbar. The marquee sits here so every page shares the same top and it
+            keeps scrolling across navigations instead of restarting. */}
+        <div className="pt-[68px]">
+          <AnnouncementBanner />
+        </div>
         {children}
         <Footer />
         <RouteImagePrefetch />
-        <HistoryFade />
+        <PageTransitions />
       </body>
     </html>
   );

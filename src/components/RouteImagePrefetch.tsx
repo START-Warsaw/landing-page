@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { getImageProps, type StaticImageData } from "next/image";
 import kickoffWs from "../../public/assets/images/kickoff-ws2627.jpg";
 import kickoffSs from "../../public/assets/images/kickoff-ss26.jpg";
-import warsaw from "../../public/assets/images/warsaw-day.jpg";
+import warsaw from "../../public/assets/images/warsaw-night.jpg";
 import { WIDE_IMAGE_SIZES } from "@/components/ui/PageHero";
 
 // The first photo of each main page. Keep `sizes` identical to the page's <Image> so the

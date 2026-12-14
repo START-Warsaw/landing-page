@@ -36,7 +36,7 @@ export default function HeroSection() {
 
   return (
     <section
-      className="relative flex h-[calc(100svh-68px)] min-h-[560px] flex-col items-center justify-center overflow-hidden md:min-h-[680px]"
+      className="relative flex h-[calc(100svh-104px)] min-h-[560px] flex-col items-center justify-center overflow-hidden md:min-h-[680px]"
       aria-roledescription="carousel"
       aria-label="START Warsaw moments"
     >

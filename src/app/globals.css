@@ -176,23 +176,33 @@ html {
   display: none;
 }
 
-/* Page change (View Transitions, see app/template.tsx): the outgoing page fades out fast and the
-   incoming one fades in with a slight rise. The rest of the document (navbar, footer) swaps instantly. */
+/* Page change (View Transitions, see app/template.tsx). The outgoing page fades out quickly and the
+   incoming one fades in with a small rise, overlapping slightly so there is no blank gap. Everything
+   else (navbar, announcement bar, footer) is outside the page boundary and does not animate. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
 }
 ::view-transition-old(.vt-page-out) {
-  animation: vt-fade-out 150ms cubic-bezier(0.4, 0, 1, 1) both;
+  animation: vt-fade-out 140ms cubic-bezier(0.4, 0, 1, 1) both;
 }
 ::view-transition-new(.vt-page-in) {
-  animation: vt-fade-in 340ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+  animation: vt-fade-in 300ms cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
 }
 @keyframes vt-fade-out {
-  to { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 0; }
 }
 @keyframes vt-fade-in {
-  from { opacity: 0; transform: translateY(18px); }
+  from { opacity: 0; transform: translateY(12px); }
+}
+/* The navbar is its own layer so page snapshots never paint over it mid-transition. */
+::view-transition-group(site-nav),
+::view-transition-new(site-nav) {
+  animation: none;
+}
+::view-transition-old(site-nav) {
+  animation: none;
+  opacity: 0;
 }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
