@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 
 const stats = [
-  { value: "39", label: "Active members" },
+  { value: "38", label: "Active members" },
   { value: "2", label: "Batches so far" },
   { value: "30", suffix: "+", label: "Events per year" },
   { value: "2026", label: "Founded" },
@@ -30,7 +30,7 @@ export default function CommunitySection() {
             Built by students.
           </h2>
           <p className="body-copy mb-4">
-            With 39 active members across two batches, START Warsaw is one of Poland&apos;s leading
+            With 38 active members across two batches, START Warsaw is one of Poland&apos;s leading
             student-run entrepreneurship initiatives. Our mission is to build{" "}
             <strong className="font-bold text-white">a community of students who dare to build, innovate, and lead.</strong>
           </p>

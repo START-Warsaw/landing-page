@@ -108,7 +108,7 @@ const proof = [
   { value: "2,600+", label: "START network members and alumni" },
   { value: "23", label: "Cities in the network" },
   { value: "30+", label: "Events per year in Warsaw" },
-  { value: "39", label: "Active members in Warsaw" },
+  { value: "38", label: "Active members in Warsaw" },
 ];
 
 const CONTACT = "mailto:board@startwarsaw.org";

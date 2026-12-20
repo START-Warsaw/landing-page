@@ -50,7 +50,7 @@ export default function AboutUsPage() {
           lead="A student-led community at the heart of Warsaw's startup scene, turning bold ideas into real ventures since 2026."
           actions={
             <div>
-              <div className="text-[clamp(44px,5vw,64px)] font-black leading-none text-white">39</div>
+              <div className="text-[clamp(44px,5vw,64px)] font-black leading-none text-white">38</div>
               <div className="eyebrow mt-2">Active members</div>
             </div>
           }

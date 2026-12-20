@@ -60,7 +60,6 @@ const batchAlphaMembers = [
   { id: 17, name: "Sebastian Wodecki",   photo: "/assets/members/batch_alpha/sebastian_wodecki.jpg",    linkedin: "https://www.linkedin.com/in/sebastian-wodecki/" },
   { id: 18, name: "Tomasz Brzezinski",   photo: "/assets/members/batch_alpha/tomasz_brzezinski.jpg",    linkedin: "https://www.linkedin.com/in/tomaszbrzezinski142/" },
   { id: 19, name: "Yauheni Futryn",      photo: "/assets/members/batch_alpha/yauheni_futryn.jpg",      linkedin: "https://www.linkedin.com/in/yauhenifutryn/" },
-  { id: 20, name: "Yevhen Maltsev",      photo: "/assets/members/batch_alpha/yevhen_maltsev.jpg",       linkedin: "https://www.linkedin.com/in/yevhen-maltsev-990500296/" },
 ];
 
 const batchBetaMembers = [
@@ -86,7 +85,7 @@ const batchBetaMembers = [
 ];
 
 const batches = [
-  { key: "alpha", title: "Batch Alpha", subtitle: "First generation, 20 members",  members: batchAlphaMembers },
+  { key: "alpha", title: "Batch Alpha", subtitle: "First generation, 19 members",  members: batchAlphaMembers },
   { key: "beta",  title: "Batch Beta",  subtitle: "Second generation, 19 members", members: batchBetaMembers },
 ];
 
